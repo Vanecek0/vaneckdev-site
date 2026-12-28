@@ -1,0 +1,27 @@
+{% extends 'layout/legal.html.twig' %}
+
+{% set sections = [
+    {id: 'aplikace', title: 'Čo Bookee je', paragraphs: [
+        'Bookee je knižnica a čítačka pre súbory, ktoré máš v telefóne. Knihy nepredáva ani nesťahuje. Súbory chránené proti kopírovaniu (DRM) neotvorí.',
+        'Aplikácia je pre ľudí od 13 rokov. Používaním s týmito podmienkami súhlasíš.',
+    ]},
+    {id: 'pouzivani', title: 'Používanie', paragraphs: [
+        'Aplikáciu môžeš používať na osobnú potrebu na svojich zariadeniach. Otváraj v nej len súbory, ktoré smieš mať a čítať. Za ich obsah zodpovedáš ty.',
+        'Knihy a poznámky sú len v telefóne. Pôvodné súbory si zálohuj, po odinštalovaní ich nevieme obnoviť.',
+    ]},
+    {id: 'nakupy', title: 'Premium a príspevky', paragraphs: [
+        'Čítanie je zadarmo. Premium je jednorazový nákup bez predplatného. Platí pre účet Google, ktorým ho kúpiš. Na hodinu si ho môžeš odomknúť aj pozretím reklamy.',
+        'Príspevok na vývoj je dobrovoľný, dá sa poslať opakovane a neodomyká žiadne funkcie.',
+        'Cenu vidíš pred potvrdením. Platbu aj vrátenie peňazí vybavuje Google Play podľa svojich pravidiel. Tvoje zákonné práva ako spotrebiteľa tým nie sú obmedzené, vrátane práva na odstúpenie od zmluvy a práv z chybného plnenia.',
+    ], link: {label: 'Vrátenie peňazí v Google Play', href: 'https://support.google.com/googleplay/answer/2479637?hl=sk'}},
+    {id: 'odpovednost', title: 'Zodpovednosť', paragraphs: [
+        'Snažíme sa, aby aplikácia fungovala dobre, ale nemôžeme zaručiť, že bude vždy bez chýb a že správne zobrazí každý súbor. Za škodu zodpovedáme v rozsahu, ktorý určuje zákon.',
+    ]},
+    {id: 'zmeny', title: 'Zmeny a ukončenie', paragraphs: [
+        'Aplikáciu aj tieto podmienky môžeme meniť. Nové znenie zverejníme tu s dátumom, od ktorého platí. Keď s ním nesúhlasíš, môžeš aplikáciu kedykoľvek odinštalovať.',
+    ]},
+    {id: 'pravo', title: 'Právo a spory', paragraphs: [
+        'Podmienky sa riadia českým právom. Ochrana, ktorú ti ako spotrebiteľovi dáva právo krajiny, kde žiješ, zostáva zachovaná.',
+        'S problémom sa najprv ozvi nám. Ak sa nedohodneme, môžeš sa ako spotrebiteľ obrátiť na Českú obchodnú inšpekciu, ktorá rieši spory mimo súdu.',
+    ], link: {label: 'Mimosúdne riešenie sporov v ČOI', href: 'https://coi.gov.cz/informace-o-adr/'}},
+] %}

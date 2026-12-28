@@ -1,0 +1,18 @@
+{% props app, title, paragraphs, list_title, list_text, items %}
+
+{% set line = {wine: 'border-wine-line', cobalt: 'border-cobalt-line'}[app.theme] %}
+
+<twig:Section variant="{{ app.theme }}" spacing="py-[clamp(3.5rem,7vw,6rem)]" layout="flex flex-wrap gap-x-18 gap-y-12">
+    <twig:Copy :title="title" :paragraphs="paragraphs" class="flex-[1_1_360px] items-start">
+        <twig:PlayBadge :app="app" class="mt-3"/>
+    </twig:Copy>
+    <div class="flex-[1_1_360px]">
+        <h3 class="mb-2 text-2xl font-bold">{{ list_title }}</h3>
+        <p class="mb-5 text-md">{{ list_text }}</p>
+        <ul class="border-b text-lg leading-[1.4] {{ line }}">
+            {% for item in items %}
+                <li class="border-t py-3.25 {{ line }}">{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</twig:Section>

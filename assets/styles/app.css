@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@import "./fonts.css";
+@import "./colors.css";
+@import "./typography.css";
+
+@theme {
+    --spacing-gutter: clamp(1.25rem, 5.5vw, 5rem);
+    --spacing-section: clamp(3.5rem, 7vw, 6.5rem);
+
+    --container-page: 80rem;
+
+    --radius-phone: 2.125rem;
+    --radius-card: 2.25rem;
+
+    --shadow-menu: 0 8px 28px rgb(21 23 28 / 0.22);
+    --shadow-lift: 0 16px 34px rgb(21 23 28 / 0.2);
+
+    --animate-menu: menu 0.18s ease-out;
+
+    @keyframes menu {
+        from {
+            opacity: 0;
+            translate: 0 -6px;
+        }
+    }
+}
+
+@layer base {
+    :where(a, button, summary):focus-visible {
+        outline: 3px solid currentColor;
+        outline-offset: 4px;
+    }
+
+    @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+        [data-controller$="-intro"]:not([data-gsap-ready]) [data-part] {
+            animation: wait-for-intro 2.5s step-end;
+        }
+    }
+
+    @keyframes wait-for-intro {
+        from {
+            visibility: hidden;
+        }
+    }
+}

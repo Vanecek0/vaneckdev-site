@@ -1,0 +1,18 @@
+{% extends 'layout/base.html.twig' %}
+
+{% set current = site.apps|find(item => item.id == app.request.attributes.get('app')) %}
+{% set seo = {
+    description: (current.id ~ '.description')|trans,
+    schema: [{
+        '@type': 'MobileApplication',
+        name: current.name,
+        description: (current.id ~ '.description')|trans,
+        operatingSystem: 'Android',
+        image: absolute_url(asset(current.icon)),
+        url: url('app', {app: current.id}),
+        installUrl: current.store,
+        author: {'@id': url('homepage', {_locale: 'cs'}) ~ '#organization'},
+    }],
+} %}
+
+{% block title %}{{ current.name }} - {{ (current.id ~ '.title')|trans }}{% endblock %}

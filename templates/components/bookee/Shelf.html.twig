@@ -1,0 +1,23 @@
+{% set spines = [
+    {format: 'EPUB', width: 'flex-[3_1_50px]', height: 'h-79.5', color: 'bg-wine text-white'},
+    {format: 'PDF', width: 'flex-[2_1_48px]', height: 'h-65.5', color: 'bg-wine-dark text-white'},
+    {format: 'MOBI', width: 'flex-[2_1_48px]', height: 'h-74', color: 'bg-wine text-white'},
+    {format: 'AZW3', width: 'flex-[2_1_48px]', height: 'h-70', color: 'bg-wine-dark text-white'},
+    {format: 'FB2', width: 'flex-[1_1_46px]', height: 'h-59', color: 'bg-wine text-white'},
+    {format: 'TXT', width: 'flex-[1_1_46px]', height: 'h-63', color: 'bg-wine-dark text-white'},
+    {format: 'DOCX', width: 'flex-[3_1_50px]', height: 'h-76.5', color: 'bg-coral'},
+    {format: 'DOC', width: 'flex-[1_1_46px]', height: 'h-61', color: 'bg-coral-light'},
+    {format: 'ODT', width: 'flex-[2_1_48px]', height: 'h-67.5', color: 'bg-coral'},
+    {format: 'RTF', width: 'flex-[1_1_46px]', height: 'h-58', color: 'bg-coral-light'},
+    {format: 'HTML', width: 'flex-[2_1_48px]', height: 'h-72', color: 'bg-coral'},
+    {format: 'MD', width: 'flex-[1_1_46px]', height: 'h-55.5', color: 'bg-coral-light'},
+    {format: 'CBZ', width: 'flex-[3_1_50px]', height: 'h-78', color: 'bg-primary text-white'},
+] %}
+
+<ul aria-label="{{ 'bookee.formats.label'|trans }}" class="flex flex-wrap gap-y-5" data-controller="gsap--reveal" data-gsap--reveal-distance-value="330" data-gsap--reveal-stagger-value="0.04">
+    {% for spine in spines %}
+        <li class="flex h-86 items-end overflow-hidden border-b-14 border-shelf {{ spine.width }}">
+            <span class="flex w-full rotate-180 items-center pt-5.5 pb-5.5 text-[2.125rem] leading-none font-bold shadow-[inset_2px_0_0_rgb(255_255_255/0.55)] [writing-mode:vertical-rl] {{ spine.height }} {{ spine.color }}" data-gsap--reveal-target="item">{{ spine.format }}</span>
+        </li>
+    {% endfor %}
+</ul>

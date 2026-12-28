@@ -1,0 +1,9 @@
+{% props title, paragraphs = [] %}
+
+<div {{ attributes.defaults({class: 'flex flex-col gap-4.5'}) }}>
+    <h2 class="text-title font-bold tracking-tight text-balance">{{ title }}</h2>
+    {% for paragraph in paragraphs %}
+        <p class="max-w-[46ch] text-lg text-pretty text-(--muted)">{{ paragraph }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+</div>

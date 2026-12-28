@@ -1,0 +1,20 @@
+<footer id="podpora" class="bg-surface px-gutter">
+    <div class="mx-auto max-w-page pt-16 pb-10">
+        <div class="flex flex-wrap gap-x-12 gap-y-9">
+            <div class="flex flex-[2_1_340px] flex-col items-start gap-2.5">
+                <h2 class="text-3xl font-bold tracking-tight text-balance">{{ 'footer.title'|trans }}</h2>
+                <p class="mb-2 text-secondary">{{ 'footer.text'|trans }}</p>
+                <twig:Button href="mailto:{{ site.email }}">{{ site.email }}</twig:Button>
+            </div>
+            {% for item in site.apps %}
+                <nav aria-label="{{ item.name }}" class="flex flex-[1_1_145px] flex-col items-start">
+                    <h2 class="mb-1.5 font-bold">{{ item.name }}</h2>
+                    <twig:Link href="{{ path('app', {app: item.id}) }}">{{ 'nav.about'|trans }}</twig:Link>
+                    <twig:Link href="{{ path('privacy', {app: item.id}) }}">{{ 'nav.privacy'|trans }}</twig:Link>
+                    <twig:Link href="{{ path('terms', {app: item.id}) }}">{{ 'nav.terms'|trans }}</twig:Link>
+                </nav>
+            {% endfor %}
+        </div>
+        <p class="mt-14 text-sm text-secondary">© {{ 'now'|date('Y') }} {{ site.name }}. {{ 'footer.trademark'|trans }}</p>
+    </div>
+</footer>

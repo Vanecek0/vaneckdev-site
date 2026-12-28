@@ -1,0 +1,34 @@
+{% extends 'layout/legal.html.twig' %}
+
+{% set sections = [
+    {id: 'data', title: 'Čo zostáva v telefóne', paragraphs: [
+        'Knihy, poličky, záložky, zvýraznenia, poznámky, nahrané písma, nastavenia a štatistiky čítania sa ukladajú len v tvojom telefóne. Bookee nemá účty a nič z toho nám neposiela.',
+        'Keď niečo zdieľaš, napríklad citát, odíde to do aplikácie, ktorú si vyberieš.',
+        'Bookee nezálohuje dáta do cloudu. Keď aplikáciu odinštaluješ, vymažú sa s ňou.',
+    ]},
+    {id: 'nakupy', title: 'Nákupy', paragraphs: [
+        'Premium a príspevky na vývoj spracúva Google Play. Údaje o platobnej karte sa k nám nedostanú.',
+        'Aplikácia sa pri spustení opýta Google Play, či máš Premium, a výsledok si uloží v telefóne, aby fungovalo aj bez internetu.',
+        'V Google Play vidíme prehľad objednávok, napríklad číslo objednávky, dátum, krajinu a sumu. Potrebujeme ho na vybavenie nákupov, vrátenie peňazí a na účtovníctvo.',
+    ]},
+    {id: 'reklamy', title: 'Reklamy', paragraphs: [
+        'Reklamu zobrazuje Google AdMob, a to len keď si ju spustíš, aby sa ti na hodinu odomklo Premium. Google pri tom môže spracovať údaje o zariadení, napríklad inzertné ID, IP adresu a to, ako reklama prebehla.',
+        'Kde to vyžaduje zákon, aplikácia sa pred reklamou opýta na súhlas. Zmeniť ho môžeš v Nastaveniach. Keď Nastavenia otvoríš, aplikácia si v službe Googlu overí, či sa na teba táto voľba vzťahuje.',
+    ], link: {label: 'Ako Google používa údaje z aplikácií', href: 'https://policies.google.com/technologies/partner-sites?hl=sk'}},
+    {id: 'podpora-e-mail', title: 'Keď nám napíšeš', paragraphs: [
+        'Z e-mailu na podporu máme tvoju adresu a to, čo nám napíšeš. Použijeme ich len na vybavenie otázky a vymažeme ich, len čo ich nebudeme potrebovať.',
+    ]},
+    {id: 'pravni-zaklad', title: 'Prečo údaje smieme spracúvať', paragraphs: ['Podľa GDPR sa opierame o tieto dôvody:'], items: [
+        'nákupy: plnenie zmluvy a zákonné povinnosti v účtovníctve a daniach,',
+        'reklamy: tvoj súhlas tam, kde ho zákon vyžaduje,',
+        'e-maily na podporu: oprávnený záujem odpovedať ti.',
+    ]},
+    {id: 'prava', title: 'Tvoje práva', paragraphs: [
+        'Môžeš žiadať prístup k svojim údajom, ich opravu, vymazanie, obmedzenie spracúvania alebo prenos inam. Môžeš namietať proti spracúvaniu a kedykoľvek odvolať súhlas.',
+        'Dáta uložené len v telefóne nevidíme, takže ich spravuješ a mažeš priamo v aplikácii.',
+        'Ak si myslíš, že s údajmi zaobchádzame zle, môžeš sa sťažovať na českom Úřade pro ochranu osobních údajů alebo na úrade v krajine, kde žiješ.',
+    ], link: {label: 'Úřad pro ochranu osobních údajů', href: 'https://uoou.gov.cz/'}},
+    {id: 'zmeny', title: 'Zmeny', paragraphs: [
+        'Keď sa spracúvanie údajov v Bookee zmení, upravíme túto stránku aj dátum hore.',
+    ]},
+] %}

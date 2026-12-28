@@ -1,0 +1,17 @@
+{% extends 'layout/base.html.twig' %}
+
+{% set seo = {description: 'not_found.title'|trans, robots: 'noindex'} %}
+
+{% block title %}{{ 'not_found.title'|trans }} - {{ site.name }}{% endblock %}
+
+{% block body %}
+    <twig:Section layout="flex flex-col gap-12">
+        <h1 class="sr-only">404</h1>
+        {% for code in site.locales|keys %}
+            <div lang="{{ code }}" class="flex flex-col items-start gap-4.5">
+                <h2 class="text-title font-bold tracking-tight">{{ 'not_found.title'|trans(locale: code) }}</h2>
+                <twig:Button href="{{ path('homepage', {_locale: code}) }}">{{ 'not_found.home'|trans(locale: code) }}</twig:Button>
+            </div>
+        {% endfor %}
+    </twig:Section>
+{% endblock %}

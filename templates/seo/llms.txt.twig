@@ -1,0 +1,15 @@
+# {{ site.name }}
+
+> {{ 'home.description'|trans }}
+
+{% for app in site.apps %}
+## {{ app.name }}
+
+{{ (app.id ~ '.card')|trans }}
+
+- [{{ 'nav.about'|trans }}]({{ url('app', {app: app.id}) }})
+- [{{ 'nav.privacy'|trans }}]({{ url('privacy', {app: app.id}) }})
+- [{{ 'nav.terms'|trans }}]({{ url('terms', {app: app.id}) }})
+- [Google Play]({{ app.store }})
+
+{% endfor %}

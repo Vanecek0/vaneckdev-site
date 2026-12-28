@@ -1,0 +1,40 @@
+{% extends 'layout/base.html.twig' %}
+
+{% set seo = {description: 'home.description'|trans} %}
+{% set apps = site.apps|reduce((all, item) => all|merge({(item.id): item}), {}) %}
+{% set more = site.apps|filter(item => item.id not in ['bookee', 'puff-tracker']) %}
+
+{% block title %}{{ 'home.title'|trans }}{% endblock %}
+
+{% block body %}
+    <div class="px-[clamp(1rem,5.5vw,5rem)] pb-18">
+        <div class="mx-auto max-w-page">
+            <div class="flex flex-col items-center gap-5 pt-[clamp(2.25rem,5vw,4.5rem)] pb-[clamp(2.25rem,4.5vw,4rem)] text-center">
+                <h1 class="max-w-[16ch] text-hero font-bold tracking-[-0.04em] text-balance">{{ 'home.title'|trans }}</h1>
+                <p class="max-w-[40ch] text-[clamp(1.125rem,1.5vw,1.3125rem)] leading-normal text-balance text-secondary">{{ 'home.text'|trans }}</p>
+            </div>
+
+            <div id="aplikace" class="flex scroll-mt-6 flex-wrap gap-6">
+                <twig:AppCard :app="apps.bookee">
+                    <twig:Phone src="bookee/home.webp" alt="{{ 'bookee.screens.home'|trans }}" height="1463" tone="wine" eager/>
+                    <twig:block name="art"><twig:bookee:Landscape layout="card" class="absolute inset-x-0 -bottom-px z-1 h-auto w-full text-blush"/></twig:block>
+                </twig:AppCard>
+                <twig:AppCard :app="apps['puff-tracker']">
+                    <twig:Phone src="puff-tracker/progress.webp" alt="{{ 'puff-tracker.screens.progress'|trans }}" height="1483" eager class="z-1"/>
+                    <twig:block name="art"><twig:puff-tracker:Smoke class="absolute inset-y-0 right-0 -z-10 h-full w-auto max-w-none"/></twig:block>
+                </twig:AppCard>
+            </div>
+
+            {% if more %}
+                <section class="flex flex-col gap-6 pt-[clamp(3rem,5vw,4.5rem)]">
+                    <h2 class="text-[clamp(1.625rem,2.4vw,2.125rem)] leading-[1.15] font-bold tracking-tight">{{ 'home.more'|trans }}</h2>
+                    <div class="flex flex-wrap gap-6">
+                        {% for item in more %}
+                            <twig:AppTile :app="item"/>
+                        {% endfor %}
+                    </div>
+                </section>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

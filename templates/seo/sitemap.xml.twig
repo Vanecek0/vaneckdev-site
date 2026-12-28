@@ -1,0 +1,19 @@
+{% set pages = [{route: 'homepage', params: {}}] %}
+{% for app in site.apps %}
+{% for route in ['app', 'privacy', 'terms'] %}
+{% set pages = pages|merge([{route: route, params: {app: app.id}}]) %}
+{% endfor %}
+{% endfor %}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{% for page in pages %}
+{% for locale in site.locales|keys %}
+    <url>
+        <loc>{{ url(page.route, page.params|merge({_locale: locale})) }}</loc>
+{% for alternate in site.locales|keys %}
+        <xhtml:link rel="alternate" hreflang="{{ alternate }}" href="{{ url(page.route, page.params|merge({_locale: alternate})) }}"/>
+{% endfor %}
+    </url>
+{% endfor %}
+{% endfor %}
+</urlset>

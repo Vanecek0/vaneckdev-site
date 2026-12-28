@@ -1,0 +1,64 @@
+{% extends 'layout/base.html.twig' %}
+
+{% set current = site.apps|find(item => item.id == app.request.attributes.get('app')) %}
+{% set route = app.request.attributes.get('_route') %}
+{% set heading = ('legal.' ~ route ~ '_title')|trans({'%app%': current.name}) %}
+{% set seo = {description: heading ~ '.'} %}
+
+{% block title %}{{ heading }} - {{ site.name }}{% endblock %}
+
+{% block body %}
+    <twig:Section spacing="pt-[clamp(1.5rem,3vw,2.5rem)] pb-24">
+        <div class="flex flex-wrap items-center gap-x-4.5 gap-y-3.5">
+            <img src="{{ asset(current.icon) }}" alt="" width="56" height="56" class="rounded-[13px]">
+            <h1 class="text-headline font-bold tracking-tight text-balance">{{ heading }}</h1>
+        </div>
+
+        <nav aria-label="{{ 'legal.documents'|trans }}" class="mt-8 flex flex-wrap gap-x-8 border-b border-line text-md">
+            {% for name in ['privacy', 'terms'] %}
+                {% set active = name == route %}
+                <a href="{{ path(name, {app: current.id}) }}"{% if active %} aria-current="page"{% endif %} class="inline-flex min-h-12 items-center border-b-3 {{ active ? {wine: 'border-wine', cobalt: 'border-cobalt'}[current.theme] ~ ' font-bold' : 'border-transparent' }}">{{ ('nav.' ~ name)|trans }}</a>
+            {% endfor %}
+        </nav>
+
+        <div class="mt-12 flex flex-wrap gap-x-22 gap-y-10">
+            <nav aria-label="{{ 'legal.contents'|trans }}" class="flex-[1_1_220px]">
+                <ul>
+                    {% for section in sections|merge([{id: 'kontakt', title: 'legal.contact'|trans}]) %}
+                        <li><twig:Link href="#{{ section.id }}">{{ section.title }}</twig:Link></li>
+                    {% endfor %}
+                </ul>
+            </nav>
+
+            <div class="flex min-w-0 flex-[999_1_520px] flex-col gap-11">
+                <div class="flex max-w-[62ch] flex-col gap-3 text-secondary">
+                    <p>{{ 'legal.effective'|trans({'%date%': site.legal.effective|date('j. n. Y')}) }}</p>
+                    {% if app.request.locale != 'cs' %}
+                        <p>{{ 'legal.translation'|trans }} <a href="{{ path(route, {app: current.id, _locale: 'cs'}) }}" hreflang="cs" class="underline underline-offset-4">{{ 'legal.original'|trans }}</a></p>
+                    {% endif %}
+                </div>
+                {% for section in sections %}
+                    <twig:legal:Section id="{{ section.id }}" title="{{ section.title }}">
+                        {% for paragraph in section.paragraphs %}
+                            <p>{{ paragraph }}</p>
+                        {% endfor %}
+                        {% if section.items ?? [] %}
+                            <ul class="list-disc pl-6">
+                                {% for item in section.items %}
+                                    <li>{{ item }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                        {% if section.link ?? null %}
+                            <p><a href="{{ section.link.href }}" class="underline underline-offset-4">{{ section.link.label }}</a></p>
+                        {% endif %}
+                    </twig:legal:Section>
+                {% endfor %}
+                <twig:legal:Section id="kontakt" title="{{ 'legal.contact'|trans }}">
+                    <p>{{ ('legal.' ~ route ~ '_controller')|trans }}: {{ site.legal.controller }}</p>
+                    <p>E-mail: <a href="mailto:{{ site.email }}" class="underline underline-offset-4">{{ site.email }}</a></p>
+                </twig:legal:Section>
+            </div>
+        </div>
+    </twig:Section>
+{% endblock %}

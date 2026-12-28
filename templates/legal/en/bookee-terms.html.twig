@@ -1,0 +1,27 @@
+{% extends 'layout/legal.html.twig' %}
+
+{% set sections = [
+    {id: 'aplikace', title: 'What Bookee is', paragraphs: [
+        'Bookee is a library and reader for the files on your phone. It does not sell or download books. It does not open copy-protected (DRM) files.',
+        'The app is for people aged 13 and over. By using it, you agree to these terms.',
+    ]},
+    {id: 'pouzivani', title: 'Using the app', paragraphs: [
+        'You may use the app for personal purposes on your own devices. Open only files that you are allowed to have and read. You are responsible for their content.',
+        'Books and notes exist only on your phone. Keep a backup of the original files, because we cannot restore them after you uninstall the app.',
+    ]},
+    {id: 'nakupy', title: 'Premium and contributions', paragraphs: [
+        'Reading is free. Premium is a one-time purchase with no subscription. It belongs to the Google account you buy it with. You can also unlock it for an hour by watching an ad.',
+        'A contribution to development is voluntary, can be sent repeatedly and does not unlock any features.',
+        'You see the price before you confirm. Google Play handles payment and refunds under its own rules. This does not limit your statutory rights as a consumer, including the right to withdraw from the contract and rights arising from defects.',
+    ], link: {label: 'Google Play refunds', href: 'https://support.google.com/googleplay/answer/2479637?hl=en'}},
+    {id: 'odpovednost', title: 'Liability', paragraphs: [
+        'We try to make the app work well, but we cannot guarantee that it will always be free of errors or display every file correctly. We are liable for damage to the extent set by law.',
+    ]},
+    {id: 'zmeny', title: 'Changes and ending use', paragraphs: [
+        'We may change the app and these terms. We will publish the new version here with the date it takes effect. If you do not agree with it, you can uninstall the app at any time.',
+    ]},
+    {id: 'pravo', title: 'Law and disputes', paragraphs: [
+        'These terms are governed by Czech law. The protection you have as a consumer under the law of the country where you live still applies.',
+        'If there is a problem, contact us first. If we cannot agree, consumers can turn to the Czech Trade Inspection Authority, which settles disputes out of court.',
+    ], link: {label: 'Out-of-court dispute resolution', href: 'https://coi.gov.cz/informace-o-adr/'}},
+] %}

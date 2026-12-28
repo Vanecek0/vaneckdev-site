@@ -1,0 +1,6 @@
+{% props id, title %}
+
+<section id="{{ id }}" class="flex max-w-[62ch] flex-col gap-3 text-lg leading-[1.65] text-pretty">
+    <h2 class="text-[1.75rem] leading-[1.2] font-bold">{{ title }}</h2>
+    {% block content %}{% endblock %}
+</section>

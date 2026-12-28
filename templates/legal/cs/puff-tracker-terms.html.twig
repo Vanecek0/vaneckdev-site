@@ -1,0 +1,31 @@
+{% extends 'layout/legal.html.twig' %}
+
+{% set sections = [
+    {id: 'aplikace', title: 'Co Puff Tracker je', paragraphs: [
+        'Puff Tracker je deník kouření a vapování. Ukládá, co si zapíšeš, a skládá z toho přehledy.',
+        'Používáním aplikace s těmito podmínkami souhlasíš.',
+    ]},
+    {id: 'zdravi', title: 'Není to lékařská rada', paragraphs: [
+        'Tipy, přínosy pro zdraví a statistiky jsou jen informativní. Puff Tracker není zdravotnický prostředek a nenahrazuje lékaře. Výsledek odvykání nezaručujeme.',
+        'Když máš zdravotní potíže nebo potřebuješ s odvykáním pomoct, obrať se na lékaře.',
+    ]},
+    {id: 'pouzivani', title: 'Používání', paragraphs: [
+        'Aplikaci můžeš používat pro osobní potřebu na svých zařízeních. Přehledy a ušetřené peníze se počítají z toho, co zadáš.',
+        'Záznamy jsou jen v telefonu. Zálohu si můžeš uložit v Nastavení, bez ní je po odinstalování neumíme obnovit.',
+    ]},
+    {id: 'nakupy', title: 'Reklamy a nákupy', paragraphs: [
+        'Aplikace je zdarma a zobrazuje reklamy. Odstranění reklam je jednorázový nákup bez předplatného a platí pro účet Google, kterým ho koupíš. Reklamy, které si spustíš, zůstanou dostupné.',
+        'Cenu vidíš před potvrzením. Platbu i vrácení peněz vyřizuje Google Play podle svých pravidel. Tvoje zákonná práva jako spotřebitele tím nejsou omezená, včetně práva na odstoupení od smlouvy a práv z vadného plnění.',
+        'Příspěvek přes Buy Me a Coffee je dobrovolný a neodemyká žádné funkce.',
+    ], link: {label: 'Vrácení peněz v Google Play', href: 'https://support.google.com/googleplay/answer/2479637?hl=cs'}},
+    {id: 'odpovednost', title: 'Odpovědnost', paragraphs: [
+        'Snažíme se, aby aplikace fungovala dobře, ale nemůžeme zaručit, že bude vždy bez chyb. Za škodu odpovídáme v rozsahu, který stanoví zákon.',
+    ]},
+    {id: 'zmeny', title: 'Změny a ukončení', paragraphs: [
+        'Aplikaci i tyto podmínky můžeme měnit. Nové znění zveřejníme tady s datem, od kterého platí. Když s ním nesouhlasíš, můžeš aplikaci kdykoli odinstalovat.',
+    ]},
+    {id: 'pravo', title: 'Právo a spory', paragraphs: [
+        'Podmínky se řídí českým právem. Ochrana, kterou ti jako spotřebiteli dává právo země, kde žiješ, zůstává zachovaná.',
+        'S problémem se nejdřív ozvi nám. Pokud se nedohodneme, můžeš se jako spotřebitel obrátit na Českou obchodní inspekci, která řeší spory mimo soud.',
+    ], link: {label: 'Mimosoudní řešení sporů u ČOI', href: 'https://coi.gov.cz/informace-o-adr/'}},
+] %}

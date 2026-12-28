@@ -1,0 +1,28 @@
+{% set request = app.request %}
+{% set current = site.locales[request.locale] %}
+{% set localized = request.attributes.has('_locale') %}
+{% set route = localized ? request.attributes.get('_route') : 'homepage' %}
+{% set params = localized ? request.attributes.get('_route_params') : {} %}
+{% set flag = 'h-5.25 w-7 flex-none rounded-sm shadow-[0_0_0_1px_rgb(21_23_28/0.18)]' %}
+
+<details
+    class="group relative"
+    data-controller="language"
+    data-action="click@window->language#close keydown.esc->language#escape"
+    {% if route == 'homepage' and localized and request.locale == 'cs' %}data-language-redirect-value="{{ {sk: path('homepage', {_locale: 'sk'}), en: path('homepage', {_locale: 'en'})}|json_encode }}"{% endif %}
+>
+    <summary aria-label="{{ 'nav.language'|trans }}: {{ current.label }}" class="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center gap-2 [&::-webkit-details-marker]:hidden">
+        {{ ux_icon(current.flag, {class: flag, 'aria-hidden': 'true'}) }}
+        {{ ux_icon('custom:chevron-down', {class: 'h-2 w-3 transition-transform duration-180 ease-out group-open:rotate-180 motion-reduce:transition-none', fill: 'none', 'aria-hidden': 'true'}) }}
+    </summary>
+    <ul class="absolute top-12 right-0 w-44 rounded-2xl bg-white p-1.5 text-primary shadow-menu motion-safe:group-open:animate-menu">
+        {% for code, locale in site.locales %}
+            <li>
+                <a href="{{ path(route, params|merge({_locale: code})) }}" lang="{{ code }}" hreflang="{{ code }}"{% if code == request.locale %} aria-current="true"{% endif %} data-action="language#remember" data-language-locale-param="{{ code }}" class="flex min-h-11 items-center gap-3 rounded-[10px] px-2.5 transition-colors duration-150 ease-out hover:bg-surface motion-reduce:transition-none">
+                    {{ ux_icon(locale.flag, {class: flag, 'aria-hidden': 'true'}) }}
+                    {{ locale.label }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+</details>

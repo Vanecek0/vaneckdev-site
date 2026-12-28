@@ -1,0 +1,9 @@
+{% props as = 'a', variant = 'primary' %}
+
+{% set variants = {
+    primary: 'bg-primary text-white outline-primary! hover:bg-primary-hover',
+    wine: 'bg-white text-wine group-hover/card:bg-white-hover',
+    cobalt: 'bg-white text-cobalt-dark group-hover/card:bg-white-hover',
+} %}
+
+<{{ as }} {{ attributes.defaults({class: 'inline-flex min-h-13 items-center rounded-full px-6.5 py-3 text-base font-semibold [transition:background-color_.2s_ease-out,scale_.15s_ease-out] motion-safe:active:scale-98 motion-safe:in-[a:active]:scale-98 motion-reduce:transition-none ' ~ variants[variant]}) }}>{% block content %}{% endblock %}</{{ as }}>

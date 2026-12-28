@@ -1,0 +1,34 @@
+{% extends 'layout/legal.html.twig' %}
+
+{% set sections = [
+    {id: 'data', title: 'What stays on your phone', paragraphs: [
+        'Books, shelves, bookmarks, highlights, notes, uploaded fonts, settings and reading statistics are stored only on your phone. Bookee has no accounts and sends us none of this.',
+        'When you share something, such as a quote, it goes to the app you choose.',
+        'Bookee does not back up data to the cloud. When you uninstall the app, the data is deleted with it.',
+    ]},
+    {id: 'nakupy', title: 'Purchases', paragraphs: [
+        'Google Play processes Premium and contributions to development. Your payment card details never reach us.',
+        'On launch, the app asks Google Play whether you own Premium and stores the answer on your phone, so that Premium works offline too.',
+        'In Google Play we can see a list of orders, including the order number, date, country and amount. We need it to handle purchases and refunds and for accounting.',
+    ]},
+    {id: 'reklamy', title: 'Ads', paragraphs: [
+        'Ads are shown by Google AdMob, and only when you start one to unlock Premium for an hour. Google may then process data about your device, such as the advertising ID, the IP address and how the ad was viewed.',
+        'Where the law requires it, the app asks for consent before showing an ad. You can change it in Settings. When you open Settings, the app checks with a Google service whether this choice applies to you.',
+    ], link: {label: 'How Google uses information from apps', href: 'https://policies.google.com/technologies/partner-sites?hl=en'}},
+    {id: 'podpora-e-mail', title: 'When you write to us', paragraphs: [
+        'If you email support, we have your address and what you write. We use them only to deal with your question and delete them once we no longer need them.',
+    ]},
+    {id: 'pravni-zaklad', title: 'Why we may process the data', paragraphs: ['Under the GDPR, we rely on these grounds:'], items: [
+        'purchases: performance of a contract and legal duties in accounting and tax,',
+        'ads: your consent where the law requires it,',
+        'support emails: our legitimate interest in answering you.',
+    ]},
+    {id: 'prava', title: 'Your rights', paragraphs: [
+        'You can ask for access to your data, for its correction or deletion, for processing to be restricted, or for the data to be moved elsewhere. You can object to processing and withdraw consent at any time.',
+        'We cannot see data stored only on your phone, so you manage and delete it directly in the app.',
+        'If you think we handle your data wrongly, you can complain to the Czech Office for Personal Data Protection or to the authority in the country where you live.',
+    ], link: {label: 'Czech Office for Personal Data Protection', href: 'https://uoou.gov.cz/'}},
+    {id: 'zmeny', title: 'Changes', paragraphs: [
+        'If Bookee changes how it processes data, we will update this page and the date at the top.',
+    ]},
+] %}

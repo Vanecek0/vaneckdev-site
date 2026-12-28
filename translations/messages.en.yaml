@@ -1,0 +1,125 @@
+nav:
+    main: Main
+    skip: Skip to content
+    apps: Apps
+    support: Support
+    language: Language
+    about: About the app
+    privacy: Privacy policy
+    terms: Terms of use
+
+footer:
+    title: Something not working or missing?
+    text: Write to support.
+    trademark: Google Play is a trademark of Google LLC.
+
+app:
+    download: 'Get %app% on Google Play'
+    view: View
+    view_named: 'View %app%'
+
+home:
+    title: VaneckDev makes apps for Android
+    text: Pick an app and see what it does.
+    description: 'Android apps by VaneckDev: the Bookee book reader and the Puff Tracker smoking diary.'
+    more: More apps
+
+not_found:
+    title: This page does not exist
+    home: Back to the homepage
+
+bookee:
+    title: book library and reader for Android
+    description: Bookee is a library and reader for the books on your phone. It opens EPUB, PDF, MOBI, documents and comics. No sign-up and no account.
+    card: A library and reader for the books on your phone.
+    lead: Add a file and read. Next time the book opens where you left off.
+    screens:
+        home: Bookee home screen with the current book and favorites
+        reader: Reader with a selected word and options to highlight, copy, search and share
+        settings: Reading settings with font size, line spacing and margins
+        shelves: Library with shelves
+        stats: Reading statistics for a week
+    formats:
+        title: Opens what you have on your phone
+        text: Add a book from your files, or open it straight from another app.
+        label: Supported formats
+        books:
+            title: Books
+            text: EPUB, PDF, MOBI, AZW3, FB2 and TXT.
+        documents:
+            title: Documents
+            text: They are converted to text, so you read them like a book.
+        comics:
+            title: Comics
+            text: Swipe through CBZ files page by page.
+    reader:
+        title: Read your way
+        appearance: Choose the font, size, line spacing, margins and background color. Turn pages, or scroll the text.
+        notes: Hold a word to highlight, copy or share the text. You can add a note to a highlight and search the whole book.
+        lock: Locked reading hides the controls, so you won't tap anything by accident.
+    shelves:
+        title: Shelves you name yourself
+        text: Call them Holiday or Classics, for example. A book can be on several shelves, and you can find it by title, author or genre.
+    stats:
+        title: Your reading at a glance
+        text: How long you read, on which days and how many books you have finished. By week, month, year or all time.
+    free:
+        title: Reading is free
+        text: No sign-up and no account. Books, bookmarks and notes stay on your phone.
+    premium:
+        title: What Premium adds
+        text: Pay once and keep it forever, with no subscription.
+        fonts: Your own fonts
+        highlights: More highlight colors
+        background: Your own background color
+        views: More library views
+
+puff-tracker:
+    title: smoking and vaping diary for Android
+    description: Puff Tracker is a smoking and vaping diary. Log cigarettes, IQOS and vapes, and see your smoke-free days and the money you have saved.
+    card: A smoking and vaping diary. It shows your smoke-free days and the money you have saved.
+    lead: Log how much you smoke or vape, and quit step by step.
+    screens:
+        progress: 'Overview: five smoke-free days, money saved and entries for today'
+        history: History of entries by day
+        craving: Statistics of activities that helped with a craving
+        tips: List of tips by topic
+    log:
+        title: Log everything you smoke
+        text: Add a time, type and note to each entry. You can edit or delete your history at any time.
+        cigarettes: Cigarettes
+        cigars: Cigars
+        iqos: IQOS
+        hookah: Hookah
+        vapes: Vapes
+    craving:
+        title: Find out what helps when a craving hits
+        text: 'Record how strong it was and what helped you through it: a walk, a breathing exercise, music or even a cold shower.'
+        stats: Statistics then show what works best for you.
+    tips:
+        title: Tips for every day
+        text: Advice on handling nicotine cravings, what happens in your body and how to stay calm.
+        languages: The app is available in Czech, Slovak and English.
+    start:
+        title: Start with your first entry
+        text: Write down what you smoke and when. Puff Tracker turns it into an overview.
+        craving: When a craving hits, record it too, along with what helped you.
+    overview:
+        title: What the overview shows
+        text: It fills in from your entries.
+        days: Smoke-free days
+        money: Money saved
+        calendar: Calendar of entries
+        craving: What helps you with cravings
+
+legal:
+    privacy_title: '%app% privacy policy'
+    terms_title: '%app% terms of use'
+    documents: Documents
+    contents: Page contents
+    effective: 'Effective from %date%.'
+    contact: Contact
+    privacy_controller: Data controller
+    terms_controller: App provider
+    translation: This is a translation. The Czech version prevails.
+    original: Open the Czech version

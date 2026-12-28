@@ -1,0 +1,61 @@
+{% extends 'layout/app.html.twig' %}
+
+{% block theme_color %}#792d39{% endblock %}
+
+{% block header %}{% endblock %}
+
+{% block body %}
+    <div class="relative overflow-hidden bg-wine text-white" data-controller="gsap--bookee-intro">
+        <twig:bookee:Landscape class="absolute right-0 -bottom-px h-auto w-[max(100%,620px)]"/>
+        <twig:includes:Header/>
+        <div class="relative px-gutter">
+            <div class="mx-auto flex min-h-150 max-w-page flex-col items-start gap-6 pt-[clamp(1.5rem,4vw,4rem)] pb-[max(4rem,calc(420px-28vw))]">
+                <h1 class="text-display-lg font-bold tracking-tight">{{ current.name }}</h1>
+                <p class="max-w-[24ch] text-lead text-pretty">{{ 'bookee.lead'|trans }}</p>
+                <twig:PlayBadge :app="current"/>
+            </div>
+        </div>
+    </div>
+
+    <twig:Section layout="flex flex-col gap-10">
+        <twig:Copy title="{{ 'bookee.formats.title'|trans }}" :paragraphs="['bookee.formats.text'|trans]"/>
+        <twig:bookee:Shelf/>
+        <div class="flex flex-wrap gap-x-10 gap-y-6">
+            {% for kind, color in {books: 'bg-wine', documents: 'bg-coral', comics: 'bg-primary'} %}
+                <div class="flex flex-[1_1_260px] gap-3.5">
+                    <span aria-hidden="true" class="mt-0.75 h-10 w-3.5 flex-none {{ color }}"></span>
+                    <p class="max-w-[36ch] text-md text-secondary"><strong class="text-primary">{{ ('bookee.formats.' ~ kind ~ '.title')|trans }}</strong><br>{{ ('bookee.formats.' ~ kind ~ '.text')|trans }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </twig:Section>
+
+    <twig:Section variant="blush" spacing="pt-[clamp(3.5rem,6vw,5.5rem)]" layout="flex flex-wrap items-center gap-x-18 gap-y-12">
+        <twig:Copy title="{{ 'bookee.reader.title'|trans }}" :paragraphs="['bookee.reader.appearance'|trans, 'bookee.reader.notes'|trans, 'bookee.reader.lock'|trans]" class="flex-[1_1_340px] pb-[clamp(0px,5vw,5rem)]"/>
+        <div class="flex h-[clamp(330px,44vw,600px)] flex-[1_1_480px] items-start justify-center gap-[clamp(0.75rem,2vw,1.75rem)] overflow-hidden *:w-[46%] *:min-w-0 *:flex-[0_1_310px]" data-controller="gsap--reveal">
+            <twig:Phone src="bookee/reader.webp" alt="{{ 'bookee.screens.reader'|trans }}" height="1463" tone="wine" data-gsap--reveal-target="item"/>
+            <twig:Phone src="bookee/reader-settings.webp" alt="{{ 'bookee.screens.settings'|trans }}" height="1463" tone="wine" class="mt-[clamp(28px,5vw,72px)]" data-gsap--reveal-target="item"/>
+        </div>
+    </twig:Section>
+
+    <twig:Section layout="grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] gap-x-[clamp(2.5rem,7vw,6.5rem)] gap-y-18">
+        {% for name in ['shelves', 'stats'] %}
+            <twig:Copy title="{{ ('bookee.' ~ name ~ '.title')|trans }}" :paragraphs="[('bookee.' ~ name ~ '.text')|trans]">
+                <div class="mt-auto pt-5">
+                    <div class="h-123.5 overflow-hidden border-b-14 border-shelf *:mx-auto *:w-[min(330px,100%)]" data-controller="gsap--reveal">
+                        <twig:Phone src="bookee/{{ name }}.webp" alt="{{ ('bookee.screens.' ~ name)|trans }}" height="1463" tone="wine" data-gsap--reveal-target="item"/>
+                    </div>
+                </div>
+            </twig:Copy>
+        {% endfor %}
+    </twig:Section>
+
+    <twig:Closing
+        :app="current"
+        title="{{ 'bookee.free.title'|trans }}"
+        :paragraphs="['bookee.free.text'|trans]"
+        list_title="{{ 'bookee.premium.title'|trans }}"
+        list_text="{{ 'bookee.premium.text'|trans }}"
+        :items="['bookee.premium.fonts'|trans, 'bookee.premium.highlights'|trans, 'bookee.premium.background'|trans, 'bookee.premium.views'|trans]"
+    />
+{% endblock %}

@@ -1,0 +1,37 @@
+@theme {
+    --text-*: initial;
+
+    --text-sm: 0.9375rem; /* 15px */
+    --text-sm--line-height: 1.5;
+    --text-base: 1.0625rem; /* 17px */
+    --text-base--line-height: 1.45;
+    --text-md: 1.125rem; /* 18px */
+    --text-md--line-height: 1.5;
+    --text-lg: 1.1875rem; /* 19px */
+    --text-lg--line-height: 1.55;
+    --text-xl: 1.3125rem; /* 21px */
+    --text-xl--line-height: 1.45;
+    --text-2xl: 1.625rem; /* 26px */
+    --text-2xl--line-height: 1.2;
+    --text-3xl: 1.875rem; /* 30px */
+    --text-3xl--line-height: 1.15;
+
+    --text-lead: clamp(1.3125rem, 2vw, 1.75rem);
+    --text-lead--line-height: 1.35;
+    --text-list: clamp(1.5rem, 2.5vw, 2.125rem);
+    --text-list--line-height: 1.15;
+    --text-title: clamp(1.875rem, 3.6vw, 3rem);
+    --text-title--line-height: 1.08;
+    --text-headline: clamp(2rem, 4.4vw, 3.75rem);
+    --text-headline--line-height: 1.05;
+    --text-card: clamp(2.125rem, 3.7vw, 3.375rem);
+    --text-card--line-height: 1;
+    --text-hero: clamp(2.375rem, 5.4vw, 4.75rem);
+    --text-hero--line-height: 1.04;
+    --text-display: clamp(3.125rem, 8vw, 7rem);
+    --text-display--line-height: 0.95;
+    --text-display-lg: clamp(3.5rem, 9vw, 8rem);
+    --text-display-lg--line-height: 0.95;
+
+    --tracking-tight: -0.03em;
+}

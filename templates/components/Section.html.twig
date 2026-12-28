@@ -1,0 +1,15 @@
+{% props variant = 'plain', spacing = 'py-section', layout = '' %}
+
+{% set variants = {
+    plain: '[--muted:var(--color-secondary)]',
+    blush: 'bg-blush [--muted:var(--color-blush-text)]',
+    wine: 'bg-wine text-white [--muted:white]',
+    cobalt: 'bg-cobalt text-white [--muted:white]',
+    night: 'bg-night text-white [--muted:var(--color-night-text)]',
+} %}
+
+<section {{ attributes.defaults({class: 'px-gutter ' ~ variants[variant]}) }}>
+    <div class="mx-auto max-w-page {{ spacing }} {{ layout }}">
+        {% block content %}{% endblock %}
+    </div>
+</section>

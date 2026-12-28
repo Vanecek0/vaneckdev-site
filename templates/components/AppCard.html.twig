@@ -1,0 +1,20 @@
+{% props app %}
+
+<div {{ attributes.defaults({class: 'group/card flex min-w-0 flex-[1_1_min(480px,100%)]', 'data-controller': 'gsap--' ~ app.id ~ '-card'}) }}>
+    <section class="relative min-w-0 flex-auto transition-[translate,box-shadow] duration-300 ease-out group-hover/card:shadow-lift group-has-[a:focus-visible]/card:shadow-lift motion-safe:group-hover/card:-translate-y-1 motion-safe:group-has-[a:focus-visible]/card:-translate-y-1 motion-reduce:transition-none isolate flex min-h-200 flex-col overflow-hidden rounded-card px-[clamp(1.5rem,3.4vw,3rem)] pt-[clamp(1.75rem,3.4vw,3rem)] text-white {{ {wine: 'bg-wine', cobalt: 'bg-cobalt'}[app.theme] }}">
+        <div class="flex flex-col items-start gap-4.5">
+            <div class="flex flex-wrap items-center gap-x-4.5 gap-y-3">
+                <img src="{{ asset(app.icon) }}" alt="" width="64" height="64" class="rounded-[15px] shadow-[0_0_0_1px_rgb(255_255_255/0.28)]">
+                <h2 class="text-card font-bold tracking-tight">{{ app.name }}</h2>
+            </div>
+            <p class="max-w-[34ch] text-xl text-pretty">{{ (app.id ~ '.card')|trans }}</p>
+            <a href="{{ path('app', {app: app.id}) }}" class="rounded-full after:absolute after:inset-0 after:z-3">
+                <twig:Button as="span" variant="{{ app.theme }}">{{ 'app.view_named'|trans({'%app%': app.name}) }}</twig:Button>
+            </a>
+        </div>
+        <div class="relative mt-11 min-h-110 grow *:absolute *:top-0 *:left-0 *:w-[clamp(262px,52%,300px)]">
+            {% block content %}{% endblock %}
+        </div>
+        {% block art %}{% endblock %}
+    </section>
+</div>

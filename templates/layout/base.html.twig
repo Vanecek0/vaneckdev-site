@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="{{ app.request.locale }}" class="scroll-smooth motion-reduce:scroll-auto">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}{{ site.name }}{% endblock %}</title>
+        <twig:Seo :title="block('title')" :description="seo.description" :robots="seo.robots ?? 'index, follow'" :schema="seo.schema ?? []" />
+        <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+        <link rel="icon" href="{{ asset('build/images/favicons/favicon-32x32.png') }}" type="image/png" sizes="32x32">
+        <link rel="apple-touch-icon" href="{{ asset('build/images/favicons/apple-touch-icon.png') }}">
+        <link rel="manifest" href="{{ path('manifest') }}">
+        <meta name="theme-color" content="{% block theme_color %}#ffffff{% endblock %}">
+        {{ reprise_entry_link_tags('app') }}
+        {{ reprise_entry_script_tags('app') }}
+    </head>
+    <body class="bg-white text-base text-primary">
+        <a href="#obsah" class="sr-only bg-primary px-4 py-2 font-semibold text-white focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50">{{ 'nav.skip'|trans }}</a>
+
+        {% block header %}<twig:includes:Header/>{% endblock %}
+
+        <main id="obsah" tabindex="-1" class="focus:outline-none">
+            {% block body %}{% endblock %}
+        </main>
+
+        <twig:includes:Footer/>
+    </body>
+</html>

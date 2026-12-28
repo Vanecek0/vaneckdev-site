@@ -1,0 +1,41 @@
+{% extends 'layout/legal.html.twig' %}
+
+{% set sections = [
+    {id: 'data', title: 'Co zůstává v telefonu', paragraphs: [
+        'Záznamy o kouření a vapování, chutě, aktivity, poznámky, ceny, cíle a nastavení se ukládají jen v tvém telefonu. Puff Tracker nemá účty a nic z toho nám neposílá.',
+        'Aplikace nezálohuje data do cloudu sama. Když ji odinstaluješ, smažou se s ní.',
+    ]},
+    {id: 'zaloha', title: 'Záloha a sdílení', paragraphs: [
+        'V Nastavení si můžeš záznamy uložit do souboru a později je z něj obnovit. Soubor není zašifrovaný a obsahuje i tvoje poznámky, takže si rozmysli, kam ho pošleš.',
+        'Když sdílíš týdenní statistiky, odejde obrázek do aplikace, kterou si vybereš.',
+    ]},
+    {id: 'upozorneni', title: 'Upozornění', paragraphs: [
+        'Tip dne a oslavy milníků připravuje aplikace přímo v telefonu. Vypnout je můžeš v Nastavení.',
+    ]},
+    {id: 'reklamy', title: 'Reklamy', paragraphs: [
+        'Reklamy zobrazuje Google AdMob: na některých obrazovkách, občas přes celou obrazovku po uložení záznamu a na tvoje klepnutí. Google při tom může zpracovat údaje o zařízení, například inzertní ID, IP adresu a to, jak na reklamu reaguješ. Tvoje záznamy Googlu nepředáváme.',
+        'Kde to vyžaduje zákon, aplikace se nejdřív zeptá na souhlas. Změnit ho můžeš v Nastavení.',
+        'Po zakoupení verze bez reklam zůstanou jen reklamy, které si spustíš. Aplikace je kvůli tomu dál načítá od Googlu.',
+    ], link: {label: 'Jak Google používá údaje z aplikací', href: 'https://policies.google.com/technologies/partner-sites?hl=cs'}},
+    {id: 'nakupy', title: 'Nákupy', paragraphs: [
+        'Odstranění reklam zpracovává Google Play. Údaje o platební kartě se k nám nedostanou. Aplikace se při spuštění zeptá Google Play, jestli ho máš koupené.',
+        'V Google Play vidíme přehled objednávek, například číslo objednávky, datum, zemi a částku. Potřebujeme ho pro vyřízení nákupů, vrácení peněz a pro účetnictví.',
+        'Tlačítko Buy me a coffee otevře web služby Buy Me a Coffee, která má vlastní zásady soukromí.',
+    ]},
+    {id: 'podpora-e-mail', title: 'Když nám napíšeš', paragraphs: [
+        'Z e-mailu nebo formuláře zpětné vazby máme to, co nám napíšeš, a u e-mailu i tvou adresu. Použijeme je jen k vyřízení zprávy a smažeme je, jakmile je nebudeme potřebovat.',
+    ]},
+    {id: 'pravni-zaklad', title: 'Proč údaje smíme zpracovat', paragraphs: ['Podle GDPR se opíráme o tyto důvody:'], items: [
+        'nákupy: plnění smlouvy a zákonné povinnosti v účetnictví a daních,',
+        'reklamy: tvůj souhlas tam, kde ho zákon vyžaduje,',
+        'zprávy na podporu: oprávněný zájem odpovědět ti.',
+    ]},
+    {id: 'prava', title: 'Tvoje práva', paragraphs: [
+        'Můžeš chtít přístup ke svým údajům, jejich opravu, výmaz, omezení zpracování nebo přenesení jinam. Můžeš vznést námitku proti zpracování a kdykoli odvolat souhlas.',
+        'Data uložená jen v telefonu nevidíme, takže je spravuješ a mažeš přímo v aplikaci.',
+        'Pokud si myslíš, že s údaji zacházíme špatně, můžeš si stěžovat u Úřadu pro ochranu osobních údajů.',
+    ], link: {label: 'Úřad pro ochranu osobních údajů', href: 'https://uoou.gov.cz/'}},
+    {id: 'zmeny', title: 'Změny', paragraphs: [
+        'Když se zpracování údajů v Puff Trackeru změní, upravíme tuhle stránku i datum nahoře.',
+    ]},
+] %}

@@ -1,0 +1,125 @@
+nav:
+    main: Hlavní
+    skip: Přeskočit na obsah
+    apps: Aplikace
+    support: Podpora
+    language: Jazyk
+    about: O aplikaci
+    privacy: Ochrana soukromí
+    terms: Smluvní podmínky
+
+footer:
+    title: Něco nefunguje, nebo ti něco chybí?
+    text: Napiš na podporu.
+    trademark: Google Play je ochranná známka společnosti Google LLC.
+
+app:
+    download: 'Stáhnout %app% z Google Play'
+    view: Prohlédnout
+    view_named: 'Prohlédnout %app%'
+
+home:
+    title: VaneckDev tvoří aplikace pro Android
+    text: Vyber si aplikaci a podívej se, co umí.
+    description: 'Aplikace pro Android od VaneckDev: čtečka knih Bookee a deník kouření Puff Tracker.'
+    more: Další aplikace
+
+not_found:
+    title: Tahle stránka neexistuje
+    home: Zpět na úvod
+
+bookee:
+    title: knihovna a čtečka knih pro Android
+    description: Bookee je knihovna a čtečka pro knihy uložené v telefonu. Otevře EPUB, PDF, MOBI, dokumenty i komiksy. Bez registrace a bez účtu.
+    card: Knihovna a čtečka pro knihy, které máš uložené v telefonu.
+    lead: Přidej si soubor a čti. Příště se kniha otevře tam, kde čtení skončilo.
+    screens:
+        home: Úvodní obrazovka Bookee s rozečtenou knihou a oblíbenými
+        reader: Čtečka s vybraným slovem a nabídkou Zvýraznit, Kopírovat, Hledat a Sdílet
+        settings: Nastavení čtení s velikostí písma, řádkováním a okraji
+        shelves: Knihovna s poličkami Na dovolenou a Klasika
+        stats: Statistiky čtení za týden
+    formats:
+        title: Otevře, co máš v telefonu
+        text: Knihu přidáš ze souborů, nebo ji otevřeš rovnou z jiné aplikace.
+        label: Podporované formáty
+        books:
+            title: Knihy
+            text: EPUB, PDF, MOBI, AZW3, FB2 a TXT.
+        documents:
+            title: Dokumenty
+            text: Převedou se na text, takže se čtou jako kniha.
+        comics:
+            title: Komiksy
+            text: CBZ se listuje po stránkách tahem prstu.
+    reader:
+        title: Čti po svém
+        appearance: Zvol si písmo, velikost, řádkování, okraje i barvu pozadí. Listuj po stránkách, nebo text posouvej.
+        notes: Podrž prst na slově a text zvýrazni, zkopíruj nebo sdílej. Ke zvýraznění si můžeš připsat poznámku a celou knihu prohledat.
+        lock: Uzamčené čtení skryje ovládání, takže nic nespustíš omylem.
+    shelves:
+        title: Poličky podle tebe
+        text: Pojmenuj si je třeba Na dovolenou nebo Klasika. Jedna kniha může být ve více poličkách a najdeš ji podle názvu, autora i žánru.
+    stats:
+        title: Přehled o čtení
+        text: Kolik času čteš, ve které dny a kolik knih máš dočtených. Za týden, měsíc, rok i celou dobu.
+    free:
+        title: Čtení je zdarma
+        text: Bez registrace a bez účtu. Knihy, záložky a poznámky zůstávají v telefonu.
+    premium:
+        title: Co přidá Premium
+        text: Zaplatíš jednou a máš ho napořád, bez předplatného.
+        fonts: Vlastní písmo
+        highlights: Další barvy zvýraznění
+        background: Vlastní barva pozadí
+        views: Další zobrazení knihovny
+
+puff-tracker:
+    title: deník kouření a vapování pro Android
+    description: Puff Tracker je deník kouření a vapování. Zapíšeš cigarety, IQOS i e-cigarety a uvidíš dny bez kouření a ušetřené peníze.
+    card: Deník kouření a vapování. Ukáže ti dny bez cigarety i ušetřené peníze.
+    lead: Zapisuj si, kolik kouříš nebo vapuješ, a postupně s tím přestaň.
+    screens:
+        progress: 'Přehled: pět dní bez kouření, ušetřené peníze a dnešní záznamy'
+        history: Historie záznamů po dnech
+        craving: Statistika aktivit, které pomohly zvládnout chuť
+        tips: Seznam tipů podle témat
+    log:
+        title: Zapíšeš všechno, co kouříš
+        text: Ke každému záznamu přidáš čas, typ a poznámku. Historii můžeš kdykoli upravit nebo smazat.
+        cigarettes: Cigarety
+        cigars: Doutníky
+        iqos: IQOS
+        hookah: Vodní dýmka
+        vapes: E-cigarety
+    craving:
+        title: Zjistíš, co ti pomáhá, když přijde chuť
+        text: 'Zaznamenej, jak silná byla a co ti pomohlo ji překonat: procházka, dechové cvičení, hudba nebo třeba studená sprcha.'
+        stats: Statistiky pak ukážou, co u tebe funguje nejlíp.
+    tips:
+        title: Tipy na každý den
+        text: Rady, jak zvládat chuť na nikotin, co se děje s tělem a jak zůstat v pohodě.
+        languages: Aplikace je v češtině, slovenštině a angličtině.
+    start:
+        title: Začni prvním záznamem
+        text: Zapiš, co a kdy kouříš. Puff Tracker z toho poskládá přehled.
+        craving: Když přijde chuť, zaznamenej i ji a to, co ti pomohlo.
+    overview:
+        title: Co uvidíš v přehledu
+        text: Doplňuje se podle tvých záznamů.
+        days: Dny bez kouření
+        money: Ušetřené peníze
+        calendar: Kalendář záznamů
+        craving: Co ti pomáhá zvládnout chuť
+
+legal:
+    privacy_title: 'Ochrana soukromí v %app%'
+    terms_title: 'Smluvní podmínky %app%'
+    documents: Dokumenty
+    contents: Obsah stránky
+    effective: 'Platí od %date%.'
+    contact: Kontakt
+    privacy_controller: Správce údajů
+    terms_controller: Poskytovatel aplikace
+    translation: Tohle je překlad. Rozhodující je české znění.
+    original: Otevřít české znění

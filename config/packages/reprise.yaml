@@ -1,0 +1,7 @@
+when@test:
+    reprise:
+        strict_mode: false
+
+when@prod:
+    reprise:
+        cache: true

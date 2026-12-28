@@ -1,0 +1,31 @@
+{% extends 'layout/legal.html.twig' %}
+
+{% set sections = [
+    {id: 'aplikace', title: 'What Puff Tracker is', paragraphs: [
+        'Puff Tracker is a smoking and vaping diary. It stores what you log and turns it into overviews.',
+        'By using the app, you agree to these terms.',
+    ]},
+    {id: 'zdravi', title: 'Not medical advice', paragraphs: [
+        'Tips, health benefits and statistics are for information only. Puff Tracker is not a medical device and does not replace a doctor. We do not guarantee that you will quit.',
+        'If you have health problems or need help quitting, see a doctor.',
+    ]},
+    {id: 'pouzivani', title: 'Using the app', paragraphs: [
+        'You may use the app for personal purposes on your own devices. Overviews and money saved are calculated from what you enter.',
+        'Entries exist only on your phone. You can save a backup in Settings. Without one, we cannot restore them after you uninstall the app.',
+    ]},
+    {id: 'nakupy', title: 'Ads and purchases', paragraphs: [
+        'The app is free and shows ads. Removing ads is a one-time purchase with no subscription, and it belongs to the Google account you buy it with. Ads that you start yourself stay available.',
+        'You see the price before you confirm. Google Play handles payment and refunds under its own rules. This does not limit your statutory rights as a consumer, including the right to withdraw from the contract and rights arising from defects.',
+        'A contribution through Buy Me a Coffee is voluntary and does not unlock any features.',
+    ], link: {label: 'Google Play refunds', href: 'https://support.google.com/googleplay/answer/2479637?hl=en'}},
+    {id: 'odpovednost', title: 'Liability', paragraphs: [
+        'We try to make the app work well, but we cannot guarantee that it will always be free of errors. We are liable for damage to the extent set by law.',
+    ]},
+    {id: 'zmeny', title: 'Changes and ending use', paragraphs: [
+        'We may change the app and these terms. We will publish the new version here with the date it takes effect. If you do not agree with it, you can uninstall the app at any time.',
+    ]},
+    {id: 'pravo', title: 'Law and disputes', paragraphs: [
+        'These terms are governed by Czech law. The protection you have as a consumer under the law of the country where you live still applies.',
+        'If there is a problem, contact us first. If we cannot agree, consumers can turn to the Czech Trade Inspection Authority, which settles disputes out of court.',
+    ], link: {label: 'Out-of-court dispute resolution', href: 'https://coi.gov.cz/informace-o-adr/'}},
+] %}

@@ -1,0 +1,17 @@
+{% props src, alt, height, tone = 'night', eager = false %}
+
+{% set tones = {
+    wine: 'border-wine-deep bg-wine-deep',
+    night: 'border-night bg-night',
+    edge: 'border-night-edge bg-night-edge',
+} %}
+
+<img {{ attributes.defaults({
+    src: asset('build/images/' ~ src),
+    alt: alt,
+    width: 760,
+    height: height,
+    loading: eager ? 'eager' : 'lazy',
+    decoding: 'async',
+    class: 'h-auto rounded-phone border-6 ' ~ tones[tone],
+}) }}>
