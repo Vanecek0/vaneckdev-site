@@ -32,7 +32,7 @@
 
             <div class="flex min-w-0 flex-[999_1_520px] flex-col gap-11">
                 <div class="flex max-w-[62ch] flex-col gap-3 text-secondary">
-                    <p>{{ 'legal.effective'|trans({'%date%': site.legal.effective|date('j. n. Y')}) }}</p>
+                    <p>{{ 'legal.effective'|trans({'%date%': current.legal_effective|date('j. n. Y')}) }}</p>
                     {% if app.request.locale != 'cs' %}
                         <p>{{ 'legal.translation'|trans }} <a href="{{ path(route, {app: current.id, _locale: 'cs'}) }}" hreflang="cs" class="underline underline-offset-4">{{ 'legal.original'|trans }}</a></p>
                     {% endif %}

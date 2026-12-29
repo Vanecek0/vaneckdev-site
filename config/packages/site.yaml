@@ -11,10 +11,9 @@ twig:
                 sk: {label: Slovenčina, flag: 'flag:sk-4x3', og: sk_SK}
                 en: {label: English, flag: 'flag:gb-4x3', og: en_US}
             image: {src: build/images/og.png, width: 1200, height: 630}
-            # Legal pages stay noindex and show placeholders until both values are filled in.
+            # Legal pages stay noindex and show placeholders until the controller and the dates are filled in.
             legal:
                 controller: 'Pavel Vaněček, Stožice 17, 389 01 Vodňany'
-                effective: '2025-01-01'
             apps:
-                - {id: bookee, name: Bookee, theme: wine, icon: build/images/bookee/icon.png, store: 'https://play.google.com/store/apps/details?id=com.Bookee'}
-                - {id: puff-tracker, name: Puff Tracker, theme: cobalt, icon: build/images/puff-tracker/icon.png, store: 'https://play.google.com/store/apps/details?id=com.pufftracker.app'}
+                - {id: bookee, name: Bookee, theme: wine, icon: build/images/bookee/icon.png, store: 'https://play.google.com/store/apps/details?id=com.Bookee', legal_effective: '2026-12-29'}
+                - {id: puff-tracker, name: Puff Tracker, theme: cobalt, icon: build/images/puff-tracker/icon.png, store: 'https://play.google.com/store/apps/details?id=com.pufftracker.app', legal_effective: '2025-01-01'}
