@@ -61,7 +61,7 @@ final class SiteTest extends WebTestCase
 
         $client->request('GET', '/bookee/soukromi/');
         self::assertSelectorTextContains('#kontakt', 'Pavel Vaněček, Stožice 17, 389 01 Vodňany');
-        self::assertSelectorTextContains('main', 'Platí od 29. 12. 2026.');
+        self::assertSelectorTextContains('main', 'Platí od 30. 12. 2026.');
         self::assertSelectorNotExists('meta[name="robots"][content*="noindex"]');
 
         $client->request('GET', '/puff-tracker/soukromi/');
