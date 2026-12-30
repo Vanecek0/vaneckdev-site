@@ -1,0 +1,6 @@
+{% props title, text %}
+
+<div {{ attributes.defaults({class: 'flex flex-col gap-1.5'}) }}>
+    <h3 class="text-xl font-bold tracking-[-0.01em]">{{ title }}</h3>
+    <p class="max-w-[46ch] text-lg text-pretty text-(--muted)">{{ text }}</p>
+</div>

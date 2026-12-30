@@ -1,0 +1,95 @@
+{% set choices = [
+    {
+        name: 'font',
+        label: 'bookee.preview.font'|trans,
+        options: {roboto: 'Roboto', literata: 'Literata', lexend: 'Lexend'},
+    },
+    {
+        name: 'spacing',
+        label: 'bookee.preview.spacing.label'|trans,
+        options: {
+            small: 'bookee.preview.spacing.small'|trans,
+            medium: 'bookee.preview.spacing.medium'|trans,
+            large: 'bookee.preview.spacing.large'|trans,
+        },
+    },
+] %}
+
+{% set papers = {
+    light: 'bg-paper-light',
+    sepia: 'bg-paper-sepia',
+    dark: 'bg-neutral-800',
+    black: 'bg-paper-black',
+} %}
+
+{% set legend = 'mb-2 text-base font-semibold' %}
+{% set step = 'flex size-11 cursor-pointer items-center justify-center rounded-full bg-surface hover:bg-line' %}
+{% set focus = 'has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-focus-visible:outline-primary' %}
+
+<twig:Section
+    variant="blush"
+    spacing="pt-[clamp(3.5rem,6vw,5.5rem)]"
+    layout="grid gap-x-[clamp(2.5rem,7vw,6.5rem)] gap-y-7 lg:grid-cols-[1.15fr_1fr]"
+    data-controller="reader-preview"
+    data-reader-preview-size-value="16"
+>
+    <twig:Copy title="{{ 'bookee.preview.title'|trans }}" :paragraphs="['bookee.preview.text'|trans]" class="self-end"/>
+
+    <div
+        class="mx-auto h-82.5 w-[min(400px,100%)] self-end overflow-hidden rounded-phone border-6 border-wine-deep px-5.5 pt-8 transition-colors duration-200 lg:row-span-2 lg:h-165 lg:rounded-b-none lg:border-b-0 motion-reduce:transition-none
+            data-[font=lexend]:font-lexend data-[font=literata]:font-literata data-[font=roboto]:font-roboto
+            data-[spacing=large]:leading-[1.8] data-[spacing=medium]:leading-[1.5] data-[spacing=small]:leading-[1.4]
+            data-[paper=black]:bg-paper-black data-[paper=black]:text-paper-black-ink data-[paper=dark]:bg-paper-dark data-[paper=dark]:text-paper-dark-ink
+            data-[paper=light]:bg-paper-light data-[paper=light]:text-paper-light-ink data-[paper=sepia]:bg-paper-sepia data-[paper=sepia]:text-paper-sepia-ink"
+        data-reader-preview-target="page"
+        data-font="roboto"
+        data-spacing="small"
+        data-paper="light"
+    >
+        <h3 class="text-[1.5em] leading-tight font-medium">{{ 'bookee.preview.book'|trans }}</h3>
+        <p class="mt-1.5 mb-5 text-[0.875em] leading-snug font-medium">Lewis Carroll</p>
+        {% for paragraph in 'bookee.preview.story'|trans|trim|split("\n") %}
+            <p class="mb-[1.4em]">{{ paragraph }}</p>
+        {% endfor %}
+    </div>
+
+    <div class="flex flex-col gap-7 pb-[clamp(3rem,5vw,5rem)]">
+        <div class="flex max-w-135 flex-col gap-5 rounded-[1.75rem] bg-white p-[clamp(1.125rem,2vw,1.75rem)] noscript:hidden">
+            {% for choice in choices %}
+                <fieldset>
+                    <legend class="{{ legend }}">{{ choice.label }}</legend>
+                    <div class="flex rounded-full bg-surface">
+                        {% for value, label in choice.options %}
+                            <label class="relative flex min-h-11 min-w-0 flex-1 cursor-pointer items-center justify-center rounded-full px-1.5 font-medium transition-colors hover:bg-line has-checked:bg-wine has-checked:text-white motion-reduce:transition-none {{ focus }}">
+                                <input type="radio" name="{{ choice.name }}" value="{{ value }}" autocomplete="off" class="sr-only" data-action="reader-preview#choose"{% if loop.first %} checked{% endif %}>
+                                {{ label }}
+                            </label>
+                        {% endfor %}
+                    </div>
+                </fieldset>
+            {% endfor %}
+            <div class="flex flex-wrap justify-between gap-5">
+                <fieldset>
+                    <legend class="{{ legend }}">{{ 'bookee.preview.size.label'|trans }}</legend>
+                    <div class="flex items-center gap-2">
+                        <button type="button" aria-label="{{ 'bookee.preview.size.smaller'|trans }}" class="{{ step }}" data-action="reader-preview#resize" data-reader-preview-step-param="-2">{{ ux_icon('lucide:minus', {class: 'size-5', 'aria-hidden': 'true'}) }}</button>
+                        <output class="min-w-9 text-center text-lg font-semibold" data-reader-preview-target="size">16</output>
+                        <button type="button" aria-label="{{ 'bookee.preview.size.larger'|trans }}" class="{{ step }}" data-action="reader-preview#resize" data-reader-preview-step-param="2">{{ ux_icon('lucide:plus', {class: 'size-5', 'aria-hidden': 'true'}) }}</button>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend class="{{ legend }}">{{ 'bookee.preview.paper.label'|trans }}</legend>
+                    <div class="flex gap-3.5">
+                        {% for value, color in papers %}
+                            <label class="relative size-11 cursor-pointer rounded-full ring-1 ring-secondary/60 has-checked:ring-3 has-checked:ring-wine has-checked:ring-offset-3 {{ focus }} {{ color }}">
+                                <input type="radio" name="paper" value="{{ value }}" autocomplete="off" class="sr-only" data-action="reader-preview#choose"{% if loop.first %} checked{% endif %}>
+                                <span class="sr-only">{{ ('bookee.preview.paper.' ~ value)|trans }}</span>
+                            </label>
+                        {% endfor %}
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <p class="max-w-[46ch] text-lg text-pretty text-(--muted)">{{ 'bookee.preview.modes'|trans }}</p>
+    </div>
+</twig:Section>

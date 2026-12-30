@@ -16,6 +16,16 @@
     --color-blush: #f3e3e5;
     --color-blush-text: #4b3a3d;
 
+    /* Page colors of the Bookee reader, same as in the app */
+    --color-paper-light: #fafafa;
+    --color-paper-light-ink: #1c1c1c;
+    --color-paper-sepia: #f4ecd8;
+    --color-paper-sepia-ink: #3b2f20;
+    --color-paper-dark: #131313;
+    --color-paper-dark-ink: #e3e3e3;
+    --color-paper-black: #000000;
+    --color-paper-black-ink: #c6c6c6;
+
     --color-cobalt: #3b4fe0;
     --color-cobalt-dark: #2c3cb8;
     --color-cobalt-smoke: #4a5de5;

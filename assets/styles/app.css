@@ -26,6 +26,10 @@
 }
 
 @layer base {
+    html:has(dialog[open]) {
+        overflow: hidden;
+    }
+
     :where(a, button, summary):focus-visible {
         outline: 3px solid currentColor;
         outline-offset: 4px;

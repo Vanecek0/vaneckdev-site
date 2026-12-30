@@ -4,13 +4,15 @@ nav:
     apps: Aplikácie
     support: Podpora
     language: Jazyk
+    menu: Menu
+    open: Otvoriť menu
+    close: Zavrieť menu
     about: O aplikácii
     privacy: Ochrana súkromia
     terms: Zmluvné podmienky
 
 footer:
-    title: Niečo nefunguje alebo ti niečo chýba?
-    text: Napíš na podporu.
+    text: Niečo nefunguje alebo ti niečo chýba? Napíš.
     trademark: Google Play je ochranná známka spoločnosti Google LLC.
 
 app:
@@ -32,15 +34,29 @@ bookee:
     title: knižnica a čítačka kníh pre Android
     description: Bookee je knižnica a čítačka pre knihy uložené v telefóne. Otvorí EPUB, PDF, MOBI, dokumenty aj komiksy. Bez registrácie a bez účtu.
     card: Knižnica a čítačka pre knihy, ktoré máš uložené v telefóne.
-    lead: Pridaj si súbor a čítaj. Nabudúce sa kniha otvorí tam, kde sa čítanie skončilo.
+    lead: Čítačka a knižnica pre knihy, ktoré máš v telefóne. Každú otvorí tam, kde sa čítanie skončilo.
     screens:
         home: Úvodná obrazovka Bookee s rozčítanou knihou a obľúbenými
-        reader: Čítačka s vybraným slovom a ponukou zvýrazniť, kopírovať, hľadať a zdieľať
-        settings: Nastavenie čítania s veľkosťou písma, riadkovaním a okrajmi
-        shelves: Knižnica s poličkami
+        home-dark: Úvodná obrazovka Bookee na telefóne v tmavom režime
+        tablet-dark: Úvodná obrazovka Bookee na tablete v tmavom režime
+        reader: Čítačka s vybraným slovom a ponukou Význam, Zvýrazniť, Kopírovať, Hľadať a Zdieľať
+        meaning: Význam slova otvorený nad čítanou stránkou
+        dictionary: Môj slovník s uloženými slovami a knihami, z ktorých sú
+        shelves: Knižnica s poličkami Na dovolenku a Klasika
         stats: Štatistiky čítania za týždeň
+    library:
+        title: Prehľadná knižnica
+        continue:
+            title: Pokračovanie v čítaní
+            text: Rozčítaná kniha čaká hneď hore a otvorí sa jedným ťuknutím. Vidíš aj to, koľko z nej už máš za sebou.
+        search:
+            title: Hľadanie podľa názvu, autora aj žánru
+            text: Stačí napísať kúsok slova. Filtre zúžia výber na konkrétne žánre a autorov.
+        status:
+            title: Rozdelenie podľa stavu čítania
+            text: Rozčítané, obľúbené, dočítané aj neprečítané knihy majú vlastný prehľad. Názov, autora aj obálku si upravíš.
     formats:
-        title: Otvorí, čo máš v telefóne
+        title: Podporované formáty kníh
         text: Knihu pridáš zo súborov alebo ju otvoríš rovno z inej aplikácie.
         label: Podporované formáty
         books:
@@ -52,23 +68,92 @@ bookee:
         comics:
             title: Komiksy
             text: CBZ sa listuje po stránkach ťahom prsta.
-    reader:
-        title: Čítaj po svojom
-        appearance: Zvoľ si písmo, veľkosť, riadkovanie, okraje aj farbu pozadia. Listuj po stránkach alebo text posúvaj.
-        notes: Podrž prst na slove a text zvýrazni, skopíruj alebo zdieľaj. K zvýrazneniu si môžeš pripísať poznámku a celú knihu prehľadať.
-        lock: Uzamknuté čítanie skryje ovládanie, takže nič nespustíš omylom.
+    preview:
+        title: Nastavenie písma a pozadia
+        text: Vyskúšaj si to rovno tu. Zmeň písmo, veľkosť alebo pozadie a stránka sa hneď prispôsobí, rovnako ako v aplikácii.
+        modes: Text posúvaj alebo ním listuj po stránkach. Uzamknuté čítanie skryje ovládanie, takže nič nespustíš omylom.
+        font: Písmo
+        spacing:
+            label: Riadkovanie
+            small: Menšie
+            medium: Stredné
+            large: Väčšie
+        size:
+            label: Veľkosť písma
+            smaller: Zmenšiť písmo
+            larger: Zväčšiť písmo
+        paper:
+            label: Farba pozadia
+            light: Svetlá
+            sepia: Sépiová
+            dark: Tmavá
+            black: Čierna
+        book: Alica v krajine zázrakov
+        story: |
+            Alicu už začínalo veľmi unavovať, že sedí vedľa sestry na brehu a nemá čo robiť. Raz či dva razy nazrela do knihy, ktorú sestra čítala, ale neboli v nej žiadne obrázky ani rozhovory. „A načo je kniha,“ pomyslela si Alica, „bez obrázkov a rozhovorov?“
+            Premýšľala teda sama pre seba (ako sa len dalo, lebo z toho horúceho dňa bola ospalá a otupená), či radosť z uvitia venčeka zo sedmokrások stojí za námahu vstať a natrhať ich. Vtom tesne popri nej prebehol Biely králik s ružovými očami.
+            Nebolo na tom nič také zvláštne. A Alici sa ani nezdalo veľmi čudné, keď počula, ako si Králik hovorí: „Ach, beda! Ach, beda! Prídem neskoro!“ Ale keď Králik naozaj vytiahol z vrecka na veste hodinky, pozrel sa na ne a ponáhľal sa ďalej, Alica vyskočila na nohy. Blyslo jej hlavou, že ešte nikdy nevidela králika s vreckom na veste, nieto ešte s hodinkami, ktoré by z neho mohol vytiahnuť. Horela zvedavosťou, a tak sa za ním rozbehla cez lúku a našťastie ešte zazrela, ako mizne vo veľkej králičej nore pod živým plotom.
+            Vzápätí sa do nory pustila aj Alica a ani jej nenapadlo premýšľať, ako sa vôbec dostane zasa von.
+            Nora viedla kus cesty rovno ako tunel a potom sa náhle zvažovala nadol, tak náhle, že Alica nemala ani chvíľku na to, aby sa zastavila, a už padala do hlbokej studne.
+    selection:
+        title: Zvýraznenie, poznámky a zdieľanie citátov
+        text: Podrž prst na slove a otvorí sa ponuka. Ťahaním výber rozšíriš napríklad na celú vetu.
+        meaning:
+            title: Význam
+            text: Slovo ti vysvetlí priamo na stránke, ktorú čítaš.
+        highlight:
+            title: Zvýrazniť
+            text: Vyberieš zo štyroch farieb a pripíšeš si k textu poznámku.
+        search:
+            title: Hľadať
+            text: Prejde celú knihu a ukáže každé miesto, kde text je.
+        copy:
+            title: Kopírovať
+            text: Vezmeš si text do správ alebo do poznámok.
+        share:
+            title: Zdieľať
+            text: Obľúbený citát pošleš ďalej ako obrázok s názvom knihy.
+    dictionary:
+        title: Slovník priamo v knihe
+        meaning: Ťukni na Význam a vysvetlenie sa otvorí nad stránkou. Slovníky češtiny, slovenčiny a angličtiny stiahneš raz a potom fungujú aj bez internetu.
+        words: Slová si ukladáš do vlastného slovníka. Môžeš k nim pripísať svoj význam a vždy vidíš, z ktorej knihy sú.
     shelves:
-        title: Poličky podľa teba
+        title: Vlastné poličky
         text: Pomenuj si ich napríklad Na dovolenku alebo Klasika. Jedna kniha môže byť vo viacerých poličkách a nájdeš ju podľa názvu, autora aj žánru.
     stats:
-        title: Prehľad o čítaní
+        title: Štatistiky čítania
         text: Koľko času čítaš, v ktoré dni a koľko kníh máš dočítaných. Za týždeň, mesiac, rok aj celý čas.
+    devices:
+        title: Tablety, skladacie telefóny a tmavý režim
+        layout: 'Väčšia obrazovka ukáže viac naraz: menu má po strane a v slovníku vidíš vedľa seba zoznam aj význam.'
+        dark: Tmavý režim sa zapína podľa telefónu alebo si ho zvolíš natrvalo.
+    questions:
+        title: Časté otázky
+        books:
+            title: Kde vezmem knihy?
+            text: Bookee číta súbory, ktoré už máš. Pridáš ich z telefónu alebo ich otvoríš rovno z inej aplikácie. Knihy nepredáva ani neponúka na stiahnutie.
+        protected:
+            title: Otvorí každú knihu?
+            text: Nie. Knihy chránené proti kopírovaniu (DRM) a súbory zamknuté heslom sa otvoriť nedajú.
+        internet:
+            title: Potrebujem internet?
+            text: Na čítanie nie. Pripojenie treba len na stiahnutie slovníka, na nákup a na vyskúšanie Premium.
+        ads:
+            title: Sú v aplikácii reklamy?
+            text: Samy sa nezobrazujú. Reklamu si pustíš len vtedy, keď si chceš na 30 minút vyskúšať Premium.
+        notes:
+            title: Kde sa ukladajú poznámky?
+            text: V telefóne, rovnako ako záložky a štatistiky. Keď aplikáciu odinštaluješ, vymažú sa s ňou.
+        languages:
+            title: V akom jazyku je?
+            text: V češtine, slovenčine a angličtine. Jazyk zmeníš v nastaveniach.
     free:
         title: Čítanie je zadarmo
         text: Bez registrácie a bez účtu. Knihy, záložky a poznámky zostávajú v telefóne.
     premium:
         title: Čo pridá Premium
-        text: Zaplatíš raz a máš ho navždy, bez predplatného.
+        text: Zaplatíš raz a máš ho navždy, bez predplatného. Na 30 minút si ho vyskúšaš za zhliadnutie reklamy.
+        dictionary: Význam slov a vlastný slovník
         fonts: Vlastné písmo
         highlights: Vlastná farba zvýraznenia
         background: Vlastná farba pozadia

@@ -4,13 +4,15 @@ nav:
     apps: Apps
     support: Support
     language: Language
+    menu: Menu
+    open: Open menu
+    close: Close menu
     about: About the app
     privacy: Privacy policy
     terms: Terms of use
 
 footer:
-    title: Something not working or missing?
-    text: Write to support.
+    text: Something not working or missing? Get in touch.
     trademark: Google Play is a trademark of Google LLC.
 
 app:
@@ -32,15 +34,29 @@ bookee:
     title: book library and reader for Android
     description: Bookee is a library and reader for the books on your phone. It opens EPUB, PDF, MOBI, documents and comics. No sign-up and no account.
     card: A library and reader for the books on your phone.
-    lead: Add a file and read. Next time the book opens where you left off.
+    lead: A reader and library for the books on your phone. Each one opens where you left off.
     screens:
         home: Bookee home screen with the current book and favorites
-        reader: Reader with a selected word and options to highlight, copy, search and share
-        settings: Reading settings with font size, line spacing and margins
-        shelves: Library with shelves
+        home-dark: Bookee home screen on a phone in dark mode
+        tablet-dark: Bookee home screen on a tablet in dark mode
+        reader: Reader with a selected word and the options Meaning, Highlight, Copy, Search and Share
+        meaning: Meaning of a word open over the page
+        dictionary: My dictionary with saved words and the books they come from
+        shelves: Library with the shelves For holidays and Classics
         stats: Reading statistics for a week
+    library:
+        title: A clear library
+        continue:
+            title: Continue reading
+            text: The book you are reading waits at the top and opens with one tap. You also see how much of it you have read.
+        search:
+            title: Search by title, author or genre
+            text: Part of a word is enough. Filters narrow the list down to the genres and authors you pick.
+        status:
+            title: Books sorted by reading status
+            text: Current, favorite, finished and unread books each have their own view. You can edit the title, author and cover.
     formats:
-        title: Opens what you have on your phone
+        title: Supported book formats
         text: Add a book from your files, or open it straight from another app.
         label: Supported formats
         books:
@@ -52,23 +68,92 @@ bookee:
         comics:
             title: Comics
             text: Swipe through CBZ files page by page.
-    reader:
-        title: Read your way
-        appearance: Choose the font, size, line spacing, margins and background color. Turn pages, or scroll the text.
-        notes: Hold a word to highlight, copy or share the text. You can add a note to a highlight and search the whole book.
-        lock: Locked reading hides the controls, so you won't tap anything by accident.
+    preview:
+        title: Font and background settings
+        text: Try it right here. Change the font, size or background and the page adapts at once, just like in the app.
+        modes: Scroll the text or turn it page by page. Locked reading hides the controls, so you won't tap anything by accident.
+        font: Font
+        spacing:
+            label: Line spacing
+            small: Small
+            medium: Medium
+            large: Large
+        size:
+            label: Font size
+            smaller: Decrease font size
+            larger: Increase font size
+        paper:
+            label: Background color
+            light: Light
+            sepia: Sepia
+            dark: Dark
+            black: Black
+        book: Alice in Wonderland
+        story: |
+            Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, “and what is the use of a book,” thought Alice “without pictures or conversations?”
+            So she was considering in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid), whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her.
+            There was nothing so very remarkable in that; nor did Alice think it so very much out of the way to hear the Rabbit say to itself, “Oh dear! Oh dear! I shall be late!” But when the Rabbit actually took a watch out of its waistcoat-pocket, and looked at it, and then hurried on, Alice started to her feet, for it flashed across her mind that she had never before seen a rabbit with either a waistcoat-pocket, or a watch to take out of it, and burning with curiosity, she ran across the field after it, and fortunately was just in time to see it pop down a large rabbit-hole under the hedge.
+            In another moment down went Alice after it, never once considering how in the world she was to get out again.
+            The rabbit-hole went straight on like a tunnel for some way, and then dipped suddenly down, so suddenly that Alice had not a moment to think about stopping herself before she found herself falling down a very deep well.
+    selection:
+        title: Highlights, notes and quote sharing
+        text: Hold a word to open the menu. Drag to extend the selection, for example to a whole sentence.
+        meaning:
+            title: Meaning
+            text: Explains the word right on the page you are reading.
+        highlight:
+            title: Highlight
+            text: Pick one of four colors and add a note to the text.
+        search:
+            title: Search
+            text: Goes through the whole book and shows every place with the text.
+        copy:
+            title: Copy
+            text: Take the text to your messages or notes.
+        share:
+            title: Share
+            text: Send a favorite quote as a picture with the title of the book.
+    dictionary:
+        title: A dictionary inside the book
+        meaning: Tap Meaning and the explanation opens over the page. Download the Czech, Slovak and English dictionaries once and they work offline.
+        words: Save words to your own dictionary. You can add your own meaning, and you always see which book a word comes from.
     shelves:
-        title: Shelves you name yourself
-        text: Call them Holiday or Classics, for example. A book can be on several shelves, and you can find it by title, author or genre.
+        title: Your own shelves
+        text: Call them For holidays or Classics, for example. A book can be on several shelves, and you can find it by title, author or genre.
     stats:
-        title: Your reading at a glance
+        title: Reading statistics
         text: How long you read, on which days and how many books you have finished. By week, month, year or all time.
+    devices:
+        title: Tablets, foldable phones and dark mode
+        layout: 'A larger screen shows more at once: the menu is on the side, and the dictionary shows the list and the meaning next to each other.'
+        dark: Dark mode follows your phone, or you can keep it on all the time.
+    questions:
+        title: Frequently asked questions
+        books:
+            title: Where do I get books?
+            text: Bookee reads the files you already have. Add them from your phone, or open them straight from another app. It does not sell books or offer them for download.
+        protected:
+            title: Does it open every book?
+            text: No. Copy-protected books (DRM) and files locked with a password cannot be opened.
+        internet:
+            title: Do I need the internet?
+            text: Not for reading. You only need a connection to download a dictionary, to make a purchase and to try Premium.
+        ads:
+            title: Are there ads in the app?
+            text: None appear on their own. You only play an ad when you want to try Premium for 30 minutes.
+        notes:
+            title: Where are my notes stored?
+            text: On your phone, just like bookmarks and statistics. When you uninstall the app, they are deleted with it.
+        languages:
+            title: What languages is it in?
+            text: Czech, Slovak and English. You can change the language in the settings.
     free:
         title: Reading is free
         text: No sign-up and no account. Books, bookmarks and notes stay on your phone.
     premium:
         title: What Premium adds
-        text: Pay once and keep it forever, with no subscription.
+        text: Pay once and keep it forever, with no subscription. Watch an ad to try it for 30 minutes.
+        dictionary: Word meanings and your own dictionary
         fonts: Your own fonts
         highlights: Custom highlight color
         background: Your own background color

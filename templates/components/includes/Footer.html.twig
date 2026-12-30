@@ -1,20 +1,28 @@
+{% set current = site.apps|find(item => item.id == app.request.attributes.get('app')) %}
+
 <footer id="podpora" class="bg-surface px-gutter">
-    <div class="mx-auto max-w-page pt-16 pb-10">
-        <div class="flex flex-wrap gap-x-12 gap-y-9">
-            <div class="flex flex-[2_1_340px] flex-col items-start gap-2.5">
-                <h2 class="text-3xl font-bold tracking-tight text-balance">{{ 'footer.title'|trans }}</h2>
-                <p class="mb-2 text-secondary">{{ 'footer.text'|trans }}</p>
-                <twig:Button href="mailto:{{ site.email }}">{{ site.email }}</twig:Button>
+    <div class="mx-auto max-w-page pt-[clamp(2.5rem,4vw,3.5rem)] pb-7">
+        <div class="flex flex-wrap items-center justify-between gap-x-12 gap-y-6">
+            <div class="flex min-w-0 items-center gap-4.5">
+                {% if current %}
+                    <img src="{{ asset(current.icon) }}" alt="" width="56" height="56" class="rounded-[13px]">
+                {% endif %}
+                <div class="flex min-w-0 flex-col gap-1">
+                    <h2 class="text-2xl font-bold tracking-tight">{{ (current ?: site).name }}</h2>
+                    <p class="text-balance text-secondary">{{ 'footer.text'|trans }}</p>
+                </div>
             </div>
-            {% for item in site.apps %}
-                <nav aria-label="{{ item.name }}" class="flex flex-[1_1_145px] flex-col items-start">
-                    <h2 class="mb-1.5 font-bold">{{ item.name }}</h2>
-                    <twig:Link href="{{ path('app', {app: item.id}) }}">{{ 'nav.about'|trans }}</twig:Link>
-                    <twig:Link href="{{ path('privacy', {app: item.id}) }}">{{ 'nav.privacy'|trans }}</twig:Link>
-                    <twig:Link href="{{ path('terms', {app: item.id}) }}">{{ 'nav.terms'|trans }}</twig:Link>
-                </nav>
-            {% endfor %}
+            <twig:Button href="mailto:{{ site.email }}">{{ site.email }}</twig:Button>
         </div>
-        <p class="mt-14 text-sm text-secondary">© {{ 'now'|date('Y') }} {{ site.name }}. {{ 'footer.trademark'|trans }}</p>
+        <div class="mt-[clamp(1.75rem,3vw,2.5rem)] flex flex-wrap items-center justify-between gap-x-12 gap-y-2 border-t border-line pt-4">
+            {% if current %}
+                <nav aria-label="{{ current.name }}" class="flex flex-wrap gap-x-7">
+                    <twig:Link href="{{ path('privacy', {app: current.id}) }}">{{ 'nav.privacy'|trans }}</twig:Link>
+                    <twig:Link href="{{ path('terms', {app: current.id}) }}">{{ 'nav.terms'|trans }}</twig:Link>
+                    <twig:Link href="{{ path('homepage') }}">{{ 'home.more'|trans }}</twig:Link>
+                </nav>
+            {% endif %}
+            <p class="py-2.5 text-sm text-secondary">© {{ 'now'|date('Y') }} {{ site.name }}{% if current %}. {{ 'footer.trademark'|trans }}{% endif %}</p>
+        </div>
     </div>
 </footer>

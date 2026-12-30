@@ -1,0 +1,5 @@
+{% props screen %}
+
+<div {{ attributes.defaults({class: 'overflow-hidden border-b-14 border-shelf', 'data-controller': 'gsap--reveal'}) }}>
+    <twig:Phone src="bookee/{{ app.request.locale }}/{{ screen }}.webp" alt="{{ ('bookee.screens.' ~ screen)|trans }}" height="1473" tone="wine" class="mx-auto w-[min(350px,100%)]" data-gsap--reveal-target="item"/>
+</div>

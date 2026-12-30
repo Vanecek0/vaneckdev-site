@@ -1,6 +1,7 @@
 {% extends 'layout/base.html.twig' %}
 
 {% set seo = {description: 'home.description'|trans} %}
+{% set bookee_home = 'bookee/' ~ app.request.locale ~ '/home.webp' %}
 {% set apps = site.apps|reduce((all, item) => all|merge({(item.id): item}), {}) %}
 {% set more = site.apps|filter(item => item.id not in ['bookee', 'puff-tracker']) %}
 
@@ -16,7 +17,7 @@
 
             <div id="aplikace" class="flex scroll-mt-6 flex-wrap gap-6">
                 <twig:AppCard :app="apps.bookee">
-                    <twig:Phone src="bookee/home.webp" alt="{{ 'bookee.screens.home'|trans }}" height="1463" tone="wine" eager/>
+                    <twig:Phone src="{{ bookee_home }}" alt="{{ 'bookee.screens.home'|trans }}" height="1473" tone="wine" eager/>
                     <twig:block name="art"><twig:bookee:Landscape layout="card" class="absolute inset-x-0 -bottom-px z-1 h-auto w-full text-blush"/></twig:block>
                 </twig:AppCard>
                 <twig:AppCard :app="apps['puff-tracker']">

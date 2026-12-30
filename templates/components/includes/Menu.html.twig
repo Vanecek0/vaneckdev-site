@@ -1,0 +1,28 @@
+{% props home %}
+
+<div {{ attributes.defaults({'data-controller': 'menu'}) }}>
+    <button type="button" aria-label="{{ 'nav.open'|trans }}" aria-haspopup="dialog" class="-mr-2.5 flex size-11 cursor-pointer items-center justify-center" data-action="menu#open">
+        {{ ux_icon('lucide:menu', {class: 'size-6', 'aria-hidden': 'true'}) }}
+    </button>
+    <dialog
+        aria-label="{{ 'nav.menu'|trans }}"
+        class="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-[min(320px,84%)] max-w-none translate-x-full overflow-y-auto bg-white text-primary transition-[translate,overlay,display] transition-discrete duration-280 ease-out
+            backdrop:bg-primary/50 backdrop:opacity-0 backdrop:transition-[opacity,overlay,display] backdrop:transition-discrete backdrop:duration-280
+            open:translate-x-0 open:backdrop:opacity-100 starting:open:translate-x-full starting:open:backdrop:opacity-0 motion-reduce:transition-none motion-reduce:backdrop:transition-none"
+        data-menu-target="dialog"
+        data-action="click->menu#dismiss"
+    >
+        <div class="flex min-h-full flex-col">
+            <button type="button" aria-label="{{ 'nav.close'|trans }}" class="m-2.5 flex size-11 cursor-pointer items-center justify-center self-end" data-action="menu#close">
+                {{ ux_icon('lucide:x', {class: 'size-6', 'aria-hidden': 'true'}) }}
+            </button>
+            <nav aria-label="{{ 'nav.menu'|trans }}" class="flex flex-col text-2xl font-bold tracking-[-0.02em] *:flex *:min-h-15 *:items-center *:px-6 *:active:bg-surface">
+                <a href="{{ home }}#aplikace" data-action="menu#close">{{ 'nav.apps'|trans }}</a>
+                <a href="#podpora" data-action="menu#close">{{ 'nav.support'|trans }}</a>
+            </nav>
+            <nav aria-label="{{ 'nav.language'|trans }}" class="mx-3 mt-5 mb-6 border-t border-line pt-4" data-controller="language">
+                <twig:LanguageLinks class="flex flex-col gap-1 [&_[aria-current]]:bg-surface"/>
+            </nav>
+        </div>
+    </dialog>
+</div>

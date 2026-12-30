@@ -1,0 +1,15 @@
+{% set request = app.request %}
+{% set localized = request.attributes.has('_locale') %}
+{% set route = localized ? request.attributes.get('_route') : 'homepage' %}
+{% set params = localized ? request.attributes.get('_route_params') : {} %}
+
+<ul {{ attributes }}>
+    {% for code, locale in site.locales %}
+        <li>
+            <a href="{{ path(route, params|merge({_locale: code})) }}" lang="{{ code }}" hreflang="{{ code }}"{% if code == request.locale %} aria-current="true"{% endif %} data-action="language#remember" data-language-locale-param="{{ code }}" class="flex min-h-11 items-center gap-3 rounded-[10px] px-2.5 transition-colors duration-150 ease-out hover:bg-surface motion-reduce:transition-none">
+                <twig:Flag name="{{ locale.flag }}"/>
+                {{ locale.label }}
+            </a>
+        </li>
+    {% endfor %}
+</ul>

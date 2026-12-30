@@ -1,12 +1,13 @@
 {% set home = path('homepage') %}
 
 <header class="relative z-20 px-gutter">
-    <div class="mx-auto flex min-h-22 max-w-page flex-wrap items-center justify-between gap-x-8 py-3 font-medium">
+    <div class="mx-auto flex min-h-16 max-w-page items-center justify-between gap-x-8 py-2 sm:min-h-22 sm:py-3 font-medium">
         <a href="{{ home }}" class="inline-flex min-h-11 items-center text-[1.375rem] font-bold tracking-[-0.01em]">{{ site.name }}</a>
-        <nav aria-label="{{ 'nav.main'|trans }}" class="flex flex-wrap items-center gap-x-7">
+        <nav aria-label="{{ 'nav.main'|trans }}" class="hidden items-center gap-x-7 noscript:flex sm:flex">
             <twig:Link href="{{ home }}#aplikace" type="menu">{{ 'nav.apps'|trans }}</twig:Link>
             <twig:Link href="#podpora" type="menu">{{ 'nav.support'|trans }}</twig:Link>
             <twig:LanguageSwitcher/>
         </nav>
+        <twig:includes:Menu :home="home" class="noscript:hidden sm:hidden"/>
     </div>
 </header>
