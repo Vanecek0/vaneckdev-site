@@ -161,41 +161,99 @@ bookee:
 
 puff-tracker:
     title: denník fajčenia a vapovania pre Android
-    description: Puff Tracker je denník fajčenia a vapovania. Zapíšeš cigarety, IQOS aj e-cigarety a uvidíš dni bez fajčenia a ušetrené peniaze.
-    card: Denník fajčenia a vapovania. Ukáže ti dni bez cigarety aj ušetrené peniaze.
-    lead: Zapisuj si, koľko fajčíš alebo vapuješ, a postupne s tým prestaň.
+    description: Puff Tracker je denník fajčenia a vapovania. Zapíšeš potiahnutia aj chute a uvidíš dni bez potiahnutia, štatistiky a ušetrené peniaze.
+    card: Denník fajčenia a vapovania. Počíta dni bez potiahnutia aj ušetrené peniaze.
+    lead: Obmedz fajčenie alebo vapovanie a sleduj, ako pribúdajú dni bez potiahnutia.
     screens:
-        progress: 'Prehľad: päť dní bez fajčenia, ušetrené peniaze a dnešné záznamy'
-        history: História záznamov po dňoch
-        craving: Štatistika aktivít, ktoré pomohli zvládnuť chuť
+        home: 'Úvodná obrazovka: kruh s 12 dňami bez potiahnutia a dnešné záznamy'
+        home-light: Úvodná obrazovka Puff Trackera na telefóne vo svetlom režime
+        tablet: Úvodná obrazovka Puff Trackera na tablete v tmavom režime
+        diary: Denník so záznamami po dňoch
+        anxiety: Záznam úzkosti s výberom aktivít, ktoré pomohli
+        stats: Štatistika potiahnutí za 30 dní s grafom
         tips: Zoznam tipov podľa tém
     log:
-        title: Zapíšeš všetko, čo fajčíš
-        text: Ku každému záznamu pridáš čas, typ a poznámku. Históriu môžeš kedykoľvek upraviť alebo vymazať.
-        cigarettes: Cigarety
-        cigars: Cigary
-        iqos: IQOS
+        title: Záznam na pár klepnutí
+        text: Vyber, čo užívaš, a zadaj množstvo v potiahnutiach, cigaretách alebo mililitroch. Zapísať sa dá aj spätne a s poznámkou.
+        diary: V denníku nájdeš všetko po dňoch a každý záznam môžeš upraviť alebo vymazať.
+        products: Čo sa dá zapísať
+        vape: Vape
+        ecig: E-cigareta
+        cigarette: Cigareta
+        heated: Zahrievaný tabak
         hookah: Vodná fajka
-        vapes: E-cigarety
-    craving:
-        title: Zistíš, čo ti pomáha, keď príde chuť
-        text: 'Zaznamenaj, aká silná bola a čo ti pomohlo ju prekonať: prechádzka, dychové cvičenie, hudba alebo aj studená sprcha.'
-        stats: Štatistiky potom ukážu, čo u teba funguje najlepšie.
-    tips:
-        title: Tipy na každý deň
-        text: Rady, ako zvládať chuť na nikotín, čo sa deje s telom a ako zostať v pohode.
-        languages: Aplikácia je v češtine, slovenčine a angličtine.
+        cigar: Cigara
+        pipe: Fajka
+        chewing: Žuvací tabak
+    breathing:
+        title: Keď príde chuť, dýchaj
+        text: Chuť zvyčajne prejde za pár minút. Klepneš na Mám chuť a kruh ťa povedie nádychom a výdychom, kým nepoľaví.
+        try: Vyskúšaj si to rovno tu, rovnako ako v aplikácii.
+        inhale: Nádych
+        exhale: Výdych
+        start: Začať dýchať
+        stop: Zastaviť
+        remaining: Zostávajúci čas
+    anxiety:
+        title: Zistíš, čo ti pomáha
+        text: Zapíš, aká silná úzkosť bola a čo ju zmiernilo. Napríklad prechádzka, hudba alebo studená sprcha.
+        activities: Pridáš si aj vlastné aktivity. Štatistiky potom ukážu, čo ti pomáha najčastejšie.
+    stats:
+        title: Štatistiky a ušetrené peniaze
+        periods:
+            title: Týždeň, dva týždne, mesiac aj rok
+            text: Graf ukáže, či potiahnutí ubúda, a porovná ich s predchádzajúcim obdobím.
+        calendar:
+            title: Posledných 16 týždňov vo farbách
+            text: Zelená znamená málo potiahnutí, červená veľa. Čisté dni spoznáš na prvý pohľad.
+        money:
+            title: Koľko ti zostalo
+            text: Zadáš, koľko ťa zvyk stál denne, a uvidíš, čo ti čisté dni ušetrili.
+    health:
+        title: Čo sa deje s telom
+        text: Prehľad zdravotných benefitov ukazuje, čo už máš za sebou a čo príde. K tomu krátke tipy na chute, dýchanie aj pohyb.
+        note: Časy sú orientačné a nenahrádzajú radu lekára.
+        circulation: {time: 24 hodín, title: Zlepšuje sa prekrvenie}
+        smell: {time: 2 dni, title: Vracia sa čuch a chuť}
+        breathing: {time: 3 dni, title: Lepšie sa dýcha}
+        lungs: {time: 14 dní, title: Rastie funkcia pľúc}
+        coughing: {time: 30 dní, title: Ustupuje kašeľ}
+        heart: {time: 1 rok, title: Riziko srdcového ochorenia je polovičné}
+    devices:
+        title: Telefón, tablet aj skladací telefón
+        layout: Väčšia obrazovka ukáže viac naraz a menu má po strane.
+        theme: Tmavý alebo svetlý režim sa riadi telefónom, alebo si ho zvolíš natrvalo.
+    questions:
+        title: Časté otázky
+        data:
+            title: Kde sú moje záznamy?
+            text: Len v telefóne. Aplikácia nemá účty a záznamy nikam neposiela.
+        backup:
+            title: Ako ich prenesiem do nového telefónu?
+            text: Ulož si zálohu do súboru a v novom telefóne ju načítaj. Bez zálohy sa záznamy po odinštalovaní stratia.
+        ads:
+            title: Sú v aplikácii reklamy?
+            text: Áno, vďaka nim je zadarmo. Bannery aj reklamy po uložení záznamu odstrániš jednou platbou, bez predplatného.
+        puffs:
+            title: Ako sa cigarety prepočítajú na potiahnutia?
+            text: Orientačne, napríklad jedna cigareta je 12 potiahnutí. Každý prepočet si môžeš upraviť.
+        doctor:
+            title: Nahradí aplikácia lekára?
+            text: Nie. Nie je to zdravotnícka pomôcka. Keď potrebuješ s odvykaním pomôcť, obráť sa na lekára.
+        languages:
+            title: V akom jazyku je?
+            text: V češtine, slovenčine a angličtine. Jazyk zmeníš v menu.
     start:
         title: Začni prvým záznamom
-        text: Zapíš, čo a kedy fajčíš. Puff Tracker z toho poskladá prehľad.
-        craving: Keď príde chuť, zaznamenaj aj ju a to, čo ti pomohlo.
+        text: Nastav si cieľ v dňoch, alebo len denný limit. Bez registrácie a bez účtu.
     overview:
-        title: Čo uvidíš v prehľade
+        title: Čo uvidíš na úvodnej obrazovke
         text: Dopĺňa sa podľa tvojich záznamov.
-        days: Dni bez fajčenia
-        money: Ušetrené peniaze
-        calendar: Kalendár záznamov
-        craving: Čo ti pomáha zvládnuť chuť
+        days: Dni bez potiahnutia a cestu k cieľu
+        limit: Dnešné potiahnutia a denný limit
+        money: Celkovú úsporu
+        streak: Najdlhšiu sériu
+        tip: Tip dňa
 
 legal:
     privacy_title: 'Ochrana súkromia v %app%'

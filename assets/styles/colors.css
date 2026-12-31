@@ -31,7 +31,9 @@
     --color-cobalt-smoke: #4a5de5;
     --color-cobalt-smoke-light: #586aea;
     --color-cobalt-line: #8794f2;
-    --color-night: #0a0a18;
-    --color-night-edge: #2a2c4a;
-    --color-night-text: #c9cce6;
+    --color-night: #131313;
+    --color-night-edge: #363636;
+    --color-night-text: #c6c6c6;
+    --color-night-card: #242424;
+    --color-night-progress: #5b6cf5;
 }

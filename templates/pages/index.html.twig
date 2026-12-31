@@ -2,6 +2,7 @@
 
 {% set seo = {description: 'home.description'|trans} %}
 {% set bookee_home = 'bookee/' ~ app.request.locale ~ '/home.webp' %}
+{% set puff_tracker_home = 'puff-tracker/' ~ app.request.locale ~ '/home.webp' %}
 {% set apps = site.apps|reduce((all, item) => all|merge({(item.id): item}), {}) %}
 {% set more = site.apps|filter(item => item.id not in ['bookee', 'puff-tracker']) %}
 
@@ -21,7 +22,7 @@
                     <twig:block name="art"><twig:bookee:Landscape layout="card" class="absolute inset-x-0 -bottom-px z-1 h-auto w-full text-blush"/></twig:block>
                 </twig:AppCard>
                 <twig:AppCard :app="apps['puff-tracker']">
-                    <twig:Phone src="puff-tracker/progress.webp" alt="{{ 'puff-tracker.screens.progress'|trans }}" height="1483" eager class="z-1"/>
+                    <twig:Phone src="{{ puff_tracker_home }}" alt="{{ 'puff-tracker.screens.home'|trans }}" height="1473" eager class="z-1"/>
                     <twig:block name="art"><twig:puff-tracker:Smoke class="absolute inset-y-0 right-0 -z-10 h-full w-auto max-w-none"/></twig:block>
                 </twig:AppCard>
             </div>

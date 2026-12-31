@@ -161,41 +161,99 @@ bookee:
 
 puff-tracker:
     title: smoking and vaping diary for Android
-    description: Puff Tracker is a smoking and vaping diary. Log cigarettes, IQOS and vapes, and see your smoke-free days and the money you have saved.
-    card: A smoking and vaping diary. It shows your smoke-free days and the money you have saved.
-    lead: Log how much you smoke or vape, and quit step by step.
+    description: Puff Tracker is a smoking and vaping diary. Log puffs and cravings, and see your puff-free days, statistics and the money you have saved.
+    card: A smoking and vaping diary. It counts your puff-free days and the money you have saved.
+    lead: Cut down on smoking or vaping and watch your puff-free days add up.
     screens:
-        progress: 'Overview: five smoke-free days, money saved and entries for today'
-        history: History of entries by day
-        craving: Statistics of activities that helped with a craving
+        home: 'Home screen: a ring with 12 puff-free days and entries for today'
+        home-light: Puff Tracker home screen on a phone in light mode
+        tablet: Puff Tracker home screen on a tablet in dark mode
+        diary: Diary with entries by day
+        anxiety: Anxiety entry with a choice of activities that helped
+        stats: Puff statistics for 30 days with a chart
         tips: List of tips by topic
     log:
-        title: Log everything you smoke
-        text: Add a time, type and note to each entry. You can edit or delete your history at any time.
-        cigarettes: Cigarettes
-        cigars: Cigars
-        iqos: IQOS
+        title: Log it in a few taps
+        text: Choose what you use and enter the amount in puffs, cigarettes or millilitres. You can also log past days and add a note.
+        diary: The diary keeps everything by day, and you can edit or delete any entry.
+        products: What you can log
+        vape: Vape
+        ecig: E-cigarette
+        cigarette: Cigarette
+        heated: Heated tobacco
         hookah: Hookah
-        vapes: Vapes
-    craving:
-        title: Find out what helps when a craving hits
-        text: 'Record how strong it was and what helped you through it: a walk, a breathing exercise, music or even a cold shower.'
-        stats: Statistics then show what works best for you.
-    tips:
-        title: Tips for every day
-        text: Advice on handling nicotine cravings, what happens in your body and how to stay calm.
-        languages: The app is available in Czech, Slovak and English.
+        cigar: Cigar
+        pipe: Pipe
+        chewing: Chewing tobacco
+    breathing:
+        title: When a craving comes, breathe
+        text: A craving usually passes within a few minutes. Tap I have a craving and the circle guides you in and out until it fades.
+        try: Try it right here, just like in the app.
+        inhale: Breathe in
+        exhale: Breathe out
+        start: Start breathing
+        stop: Stop
+        remaining: Time left
+    anxiety:
+        title: Find out what helps you
+        text: Record how strong the anxiety was and what eased it, such as a walk, music or a cold shower.
+        activities: You can add your own activities. Statistics then show what helps you most often.
+    stats:
+        title: Statistics and money saved
+        periods:
+            title: A week, two weeks, a month and a year
+            text: The chart shows whether your puffs are going down and compares them with the previous period.
+        calendar:
+            title: The last 16 weeks in color
+            text: Green means few puffs, red means many. Clean days stand out at a glance.
+        money:
+            title: How much you have kept
+            text: Enter what the habit cost you per day and see what your clean days have saved.
+    health:
+        title: What happens in your body
+        text: The overview of health benefits shows what is behind you and what comes next. It comes with short tips on cravings, breathing and exercise.
+        note: The times are approximate and do not replace advice from a doctor.
+        circulation: {time: 24 hours, title: Circulation improves}
+        smell: {time: 2 days, title: Smell and taste return}
+        breathing: {time: 3 days, title: Breathing gets easier}
+        lungs: {time: 14 days, title: Lung function increases}
+        coughing: {time: 30 days, title: Coughing eases}
+        heart: {time: 1 year, title: Heart disease risk is halved}
+    devices:
+        title: Phones, tablets and foldables
+        layout: A larger screen shows more at once and keeps the menu on the side.
+        theme: Dark or light mode follows your phone, or you can choose one for good.
+    questions:
+        title: Frequently asked questions
+        data:
+            title: Where are my entries?
+            text: Only on your phone. The app has no accounts and does not send your entries anywhere.
+        backup:
+            title: How do I move them to a new phone?
+            text: Save a backup to a file and import it on the new phone. Without a backup, entries are lost when you uninstall the app.
+        ads:
+            title: Does the app have ads?
+            text: Yes, they keep it free. One payment removes the banners and the ads after saving an entry, no subscription.
+        puffs:
+            title: How are cigarettes converted to puffs?
+            text: Approximately. For example, one cigarette counts as 12 puffs. You can change every conversion.
+        doctor:
+            title: Does the app replace a doctor?
+            text: No. It is not a medical device. If you need help with quitting, talk to a doctor.
+        languages:
+            title: What languages does it support?
+            text: Czech, Slovak and English. You can change the language in the menu.
     start:
         title: Start with your first entry
-        text: Write down what you smoke and when. Puff Tracker turns it into an overview.
-        craving: When a craving hits, record it too, along with what helped you.
+        text: Set a goal in days, or just a daily limit. No sign-up and no account.
     overview:
-        title: What the overview shows
+        title: What the home screen shows
         text: It fills in from your entries.
-        days: Smoke-free days
-        money: Money saved
-        calendar: Calendar of entries
-        craving: What helps you with cravings
+        days: Puff-free days and the way to your goal
+        limit: Puffs today and your daily limit
+        money: Total savings
+        streak: Your longest streak
+        tip: Tip of the day
 
 legal:
     privacy_title: '%app% privacy policy'

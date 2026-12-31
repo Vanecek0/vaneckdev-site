@@ -1,0 +1,24 @@
+{% set disc = 'absolute rounded-full transition-transform ease-in-out group-data-[phase=exhale]:duration-6000 group-data-[phase=inhale]:duration-4000 motion-reduce:transition-none' %}
+
+<div {{ attributes.defaults({class: 'group flex flex-col items-center gap-6', 'data-controller': 'breathing', 'data-phase': 'idle'}) }}>
+    <div class="relative flex aspect-square w-[min(360px,100%)] items-center justify-center">
+        <svg viewBox="0 0 100 100" aria-hidden="true" class="absolute inset-0 size-full -rotate-90 fill-none stroke-night-edge stroke-[1.4]">
+            <circle cx="50" cy="50" r="49"/>
+            <circle cx="50" cy="50" r="49" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" class="stroke-night-progress transition-[stroke-dashoffset] duration-1000 ease-linear motion-reduce:transition-none" data-breathing-target="ring"/>
+        </svg>
+        <span class="{{ disc }} size-[82%] scale-70 bg-night-card group-data-[phase=inhale]:scale-100"></span>
+        <span class="{{ disc }} size-[61%] scale-80 bg-cobalt group-data-[phase=inhale]:scale-100"></span>
+        <div class="relative text-center">
+            <p aria-live="polite" class="text-xl font-semibold">
+                <span class="group-data-[phase=exhale]:hidden">{{ 'puff-tracker.breathing.inhale'|trans }}</span>
+                <span class="hidden group-data-[phase=exhale]:inline">{{ 'puff-tracker.breathing.exhale'|trans }}</span>
+            </p>
+            <p aria-hidden="true" class="text-3xl font-semibold tabular-nums" data-breathing-target="seconds">4</p>
+        </div>
+    </div>
+    <p role="timer" aria-label="{{ 'puff-tracker.breathing.remaining'|trans }}" class="text-3xl font-bold tabular-nums" data-breathing-target="time">3:00</p>
+    <button type="button" class="min-h-13 cursor-pointer rounded-full bg-cobalt px-6.5 py-3 text-base font-semibold transition-colors hover:bg-cobalt-dark motion-reduce:transition-none noscript:hidden" data-action="breathing#toggle">
+        <span class="hidden group-data-[phase=idle]:inline">{{ 'puff-tracker.breathing.start'|trans }}</span>
+        <span class="group-data-[phase=idle]:hidden">{{ 'puff-tracker.breathing.stop'|trans }}</span>
+    </button>
+</div>

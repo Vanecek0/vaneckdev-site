@@ -5,6 +5,7 @@
 {% block header %}{% endblock %}
 
 {% block body %}
+    {% set screens = 'puff-tracker/' ~ app.request.locale %}
     <div class="relative isolate overflow-hidden bg-cobalt text-white" data-controller="gsap--puff-tracker-intro">
         <twig:includes:Header/>
         <div class="px-gutter">
@@ -15,7 +16,7 @@
                     <twig:PlayBadge :app="current"/>
                 </div>
                 <div class="relative mx-auto flex h-150 max-w-130 flex-[1_1_340px] items-start justify-center pt-6">
-                    <twig:Phone src="puff-tracker/progress.webp" alt="{{ 'puff-tracker.screens.progress'|trans }}" height="1483" eager class="w-[64%]" data-part="phone"/>
+                    <twig:Phone src="{{ screens }}/home.webp" alt="{{ 'puff-tracker.screens.home'|trans }}" height="1473" eager class="w-[64%]" data-part="phone"/>
                     <twig:puff-tracker:Smoke class="absolute bottom-0 left-1/2 -z-10 h-258 w-auto max-w-none -translate-x-1/2 overflow-visible lg:-bottom-86"/>
                 </div>
             </div>
@@ -23,36 +24,78 @@
     </div>
 
     {% set split = 'flex flex-wrap items-center gap-x-22 gap-y-14' %}
+    {% set split_reverse = 'flex flex-wrap-reverse items-center gap-x-22 gap-y-14' %}
     {% set copy = 'flex-[1_1_460px]' %}
     {% set phone = 'flex flex-[1_1_320px] justify-center *:w-[min(330px,100%)]' %}
 
     <twig:Section layout="{{ split }}">
-        <twig:Copy title="{{ 'puff-tracker.log.title'|trans }}" :paragraphs="['puff-tracker.log.text'|trans]" class="{{ copy }}">
-            <ul class="mt-5.5 border-b-2 text-list font-bold tracking-[-0.01em]">
-                {% for product in ['cigarettes', 'cigars', 'iqos', 'hookah', 'vapes'] %}
+        <twig:Copy title="{{ 'puff-tracker.log.title'|trans }}" :paragraphs="['puff-tracker.log.text'|trans, 'puff-tracker.log.diary'|trans]" class="{{ copy }}">
+            <ul aria-label="{{ 'puff-tracker.log.products'|trans }}" class="mt-5.5 grid gap-x-8 border-b-2 text-2xl font-bold tracking-[-0.01em] sm:grid-cols-2">
+                {% for product in ['cigarette', 'vape', 'ecig', 'heated', 'hookah', 'cigar', 'pipe', 'chewing'] %}
                     <li class="border-t-2 py-3.5">{{ ('puff-tracker.log.' ~ product)|trans }}</li>
                 {% endfor %}
             </ul>
         </twig:Copy>
-        <div class="{{ phone }}" data-controller="gsap--reveal"><twig:Phone src="puff-tracker/history.webp" alt="{{ 'puff-tracker.screens.history'|trans }}" height="1483" data-gsap--reveal-target="item"/></div>
+        <div class="{{ phone }}" data-controller="gsap--reveal"><twig:Phone src="{{ screens }}/diary.webp" alt="{{ 'puff-tracker.screens.diary'|trans }}" height="1473" data-gsap--reveal-target="item"/></div>
     </twig:Section>
 
-    <twig:Section variant="night" layout="flex flex-wrap-reverse items-center gap-x-22 gap-y-14">
-        <div class="{{ phone }}" data-controller="gsap--reveal"><twig:Phone src="puff-tracker/craving.webp" alt="{{ 'puff-tracker.screens.craving'|trans }}" height="1483" tone="edge" data-gsap--reveal-target="item"/></div>
-        <twig:Copy title="{{ 'puff-tracker.craving.title'|trans }}" :paragraphs="['puff-tracker.craving.text'|trans, 'puff-tracker.craving.stats'|trans]" class="{{ copy }}"/>
+    <twig:Section variant="night" layout="{{ split_reverse }}">
+        <twig:puff-tracker:Breathing class="flex-[1_1_320px]"/>
+        <twig:Copy title="{{ 'puff-tracker.breathing.title'|trans }}" :paragraphs="['puff-tracker.breathing.text'|trans, 'puff-tracker.breathing.try'|trans]" class="{{ copy }}"/>
     </twig:Section>
 
-    <twig:Section spacing="pt-section" layout="{{ split }}">
-        <twig:Copy title="{{ 'puff-tracker.tips.title'|trans }}" :paragraphs="['puff-tracker.tips.text'|trans, 'puff-tracker.tips.languages'|trans]" class="{{ copy }} pb-[clamp(0px,6vw,5.5rem)]"/>
-        <div class="{{ phone }} h-130 items-start overflow-hidden" data-controller="gsap--reveal"><twig:Phone src="puff-tracker/tips.webp" alt="{{ 'puff-tracker.screens.tips'|trans }}" height="1483" data-gsap--reveal-target="item"/></div>
+    <twig:Section layout="{{ split }}">
+        <twig:Copy title="{{ 'puff-tracker.anxiety.title'|trans }}" :paragraphs="['puff-tracker.anxiety.text'|trans, 'puff-tracker.anxiety.activities'|trans]" class="{{ copy }}"/>
+        <div class="{{ phone }}" data-controller="gsap--reveal"><twig:Phone src="{{ screens }}/anxiety.webp" alt="{{ 'puff-tracker.screens.anxiety'|trans }}" height="1473" data-gsap--reveal-target="item"/></div>
+    </twig:Section>
+
+    <twig:Section variant="surface" layout="{{ split_reverse }}">
+        <div class="{{ phone }}" data-controller="gsap--reveal"><twig:Phone src="{{ screens }}/stats.webp" alt="{{ 'puff-tracker.screens.stats'|trans }}" height="1473" data-gsap--reveal-target="item"/></div>
+        <twig:Copy title="{{ 'puff-tracker.stats.title'|trans }}" class="gap-8 {{ copy }}">
+            {% for topic in ['periods', 'calendar', 'money'] %}
+                <twig:Fact title="{{ ('puff-tracker.stats.' ~ topic ~ '.title')|trans }}" text="{{ ('puff-tracker.stats.' ~ topic ~ '.text')|trans }}"/>
+            {% endfor %}
+        </twig:Copy>
+    </twig:Section>
+
+    <twig:Section layout="{{ split }}">
+        <twig:Copy title="{{ 'puff-tracker.health.title'|trans }}" :paragraphs="['puff-tracker.health.text'|trans]" class="{{ copy }}">
+            <ol class="mt-5.5 max-w-140 border-b border-line">
+                {% for benefit in ['circulation', 'smell', 'breathing', 'lungs', 'coughing', 'heart'] %}
+                    <li class="flex items-baseline gap-4.5 border-t border-line py-3.5">
+                        <span class="w-[6.5rem] flex-none text-xl font-bold text-cobalt">{{ ('puff-tracker.health.' ~ benefit ~ '.time')|trans }}</span>
+                        <span class="text-lg">{{ ('puff-tracker.health.' ~ benefit ~ '.title')|trans }}</span>
+                    </li>
+                {% endfor %}
+            </ol>
+            <p class="text-base text-secondary">{{ 'puff-tracker.health.note'|trans }}</p>
+        </twig:Copy>
+        <div class="{{ phone }}" data-controller="gsap--reveal"><twig:Phone src="{{ screens }}/tips.webp" alt="{{ 'puff-tracker.screens.tips'|trans }}" height="1473" data-gsap--reveal-target="item"/></div>
+    </twig:Section>
+
+    <twig:Section variant="surface" spacing="pt-section" layout="flex flex-col gap-[clamp(2.5rem,5vw,4rem)]">
+        <twig:Copy title="{{ 'puff-tracker.devices.title'|trans }}" :paragraphs="['puff-tracker.devices.layout'|trans, 'puff-tracker.devices.theme'|trans]"/>
+        <div class="relative aspect-32/15 overflow-hidden" data-controller="gsap--reveal">
+            <twig:Phone src="{{ screens }}/tablet.webp" alt="{{ 'puff-tracker.screens.tablet'|trans }}" width="1600" height="907" class="w-[86%] max-sm:rounded-2xl" data-gsap--reveal-target="item"/>
+            <twig:Phone src="{{ screens }}/home-light.webp" alt="{{ 'puff-tracker.screens.home-light'|trans }}" height="1473" tone="edge" class="absolute top-[16%] right-0 w-[24%] max-sm:rounded-2xl max-sm:border-4" data-gsap--reveal-target="item"/>
+        </div>
+    </twig:Section>
+
+    <twig:Section layout="flex flex-col gap-10">
+        <twig:Copy title="{{ 'puff-tracker.questions.title'|trans }}"/>
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(min(340px,100%),1fr))] gap-x-[clamp(2rem,5vw,4.5rem)] gap-y-9">
+            {% for topic in ['data', 'backup', 'ads', 'puffs', 'doctor', 'languages'] %}
+                <twig:Fact title="{{ ('puff-tracker.questions.' ~ topic ~ '.title')|trans }}" text="{{ ('puff-tracker.questions.' ~ topic ~ '.text')|trans }}"/>
+            {% endfor %}
+        </div>
     </twig:Section>
 
     <twig:Closing
         :app="current"
         title="{{ 'puff-tracker.start.title'|trans }}"
-        :paragraphs="['puff-tracker.start.text'|trans, 'puff-tracker.start.craving'|trans]"
+        :paragraphs="['puff-tracker.start.text'|trans]"
         list_title="{{ 'puff-tracker.overview.title'|trans }}"
         list_text="{{ 'puff-tracker.overview.text'|trans }}"
-        :items="['puff-tracker.overview.days'|trans, 'puff-tracker.overview.money'|trans, 'puff-tracker.overview.calendar'|trans, 'puff-tracker.overview.craving'|trans]"
+        :items="['puff-tracker.overview.days'|trans, 'puff-tracker.overview.limit'|trans, 'puff-tracker.overview.money'|trans, 'puff-tracker.overview.streak'|trans, 'puff-tracker.overview.tip'|trans]"
     />
 {% endblock %}

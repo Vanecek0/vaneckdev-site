@@ -16,4 +16,4 @@ twig:
                 controller: 'Pavel Vaněček, Stožice 17, 389 01 Vodňany'
             apps:
                 - {id: bookee, name: Bookee, theme: wine, icon: build/images/bookee/icon.png, store: 'https://play.google.com/store/apps/details?id=com.Bookee', legal_effective: '2026-12-30'}
-                - {id: puff-tracker, name: Puff Tracker, theme: cobalt, icon: build/images/puff-tracker/icon.png, store: 'https://play.google.com/store/apps/details?id=com.pufftracker.app', legal_effective: '2025-01-01'}
+                - {id: puff-tracker, name: Puff Tracker, theme: cobalt, icon: build/images/puff-tracker/icon.png, store: 'https://play.google.com/store/apps/details?id=com.pufftracker.app', legal_effective: '2026-12-31'}

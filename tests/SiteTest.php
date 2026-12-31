@@ -65,7 +65,7 @@ final class SiteTest extends WebTestCase
         self::assertSelectorNotExists('meta[name="robots"][content*="noindex"]');
 
         $client->request('GET', '/puff-tracker/soukromi/');
-        self::assertSelectorTextContains('main', 'Platí od 1. 1. 2025.');
+        self::assertSelectorTextContains('main', 'Platí od 31. 12. 2026.');
 
         $client->request('GET', '/sitemap.xml');
         self::assertStringContainsString('/sk/bookee/sukromie/</loc>', $client->getResponse()->getContent());
